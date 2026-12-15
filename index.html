@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>พุ่งเป้า OTOP ONE Stop Service</title>
+<meta name="claude:search" content="แอปศูนย์รวมข้อมูลสำหรับผู้ผลิตสินค้า OTOP ภาษาไทย มีแถบเมนูด้านซ้าย: หน้าหลัก อย. มผช. แหล่งทุน ข้อมูลอื่นๆ คำแนะนำถามตอบ Shopee และ Thai พลัส พร้อมรายการเอกสารให้ติ๊ก คู่มือด้านล่าง และหน้าเตรียมโฟลเดอร์ Google Drive โทนสีแดงครั่งกับเหลืองดาวเรือง ลายผ้าขาวม้า OTOP one stop service portal, knowledge hub.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=K2D:wght@600;800&family=Sarabun:wght@400;600;700&display=swap">
+<style>
+/* สี: แดงครั่ง (หลัก) เขียวอมฟ้า (ลิงก์) เหลืองดาวเรือง (จุดเน้น) */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0d12);--ink:light-dark(#2b0f18,#fbeef1);--mut:light-dark(#6d4a55,#cfaab4);--soft:light-dark(#fcf0f3,#2b151d);--line:light-dark(#ecd2da,#4a2733);--lac:#9c1040;--deep:#6f0a2d;--lact:light-dark(#9c1040,#ff9fba);--link:light-dark(#0b6662,#7fdcd0);--mari:#ffc233}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0}html{scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Sarabun,"Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:K2D,Sarabun,Tahoma,sans-serif;font-weight:800;line-height:1.3;margin:0;text-wrap:balance}
+h2{font-size:26px;margin-bottom:14px}h3{font-size:19px;font-weight:600}p{margin:0 0 12px;max-width:68ch}
+a{color:var(--link);text-underline-offset:3px;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}input,select,textarea{font-size:16px;width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+button,.btn{min-height:46px;padding:9px 18px;border:0;border-radius:8px;background:var(--lac);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.ghost{background:transparent;color:var(--lact);box-shadow:inset 0 0 0 1.5px var(--line)}
+:focus-visible{outline:3px solid var(--mari);outline-offset:2px}
+small,.sm{font-size:15px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh}
+.side{background:var(--deep);color:#fff;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;display:flex;flex-direction:column;z-index:20}
+.brand{padding:20px 18px 18px;font:800 20px/1.35 K2D,Tahoma,sans-serif;color:#fff;text-decoration:none;
+ background:repeating-linear-gradient(90deg,#ffffff2e 0 5px,transparent 5px 12px,#ffc23366 12px 15px,transparent 15px 34px),repeating-linear-gradient(0deg,#ffffff24 0 5px,transparent 5px 12px,#ffc2334d 12px 15px,transparent 15px 34px),var(--lac)}
+.brand span{display:block;background:var(--deep);padding:8px 12px;border-radius:6px}
+.side nav{padding:14px 10px;display:grid;gap:3px}
+.side nav a{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 12px;border-radius:8px;color:#fff;text-decoration:none;line-height:1.35}
+.side nav a:hover{background:#ffffff1f}.side nav a[aria-current]{background:#fff;color:#8a0d38;font-weight:700}
+.side svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.side .prep{margin-top:auto;border-top:1px solid #ffffff33}
+.bar{display:none}
+@media(max-width:679px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .bar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:15;background:var(--deep);color:#fff;padding:8px 16px;font:600 17px/1.3 K2D,Tahoma,sans-serif}
+ .bar button{background:#ffffff24;padding:9px 14px}
+ .side{position:fixed;left:0;width:min(290px,84vw);transform:translateX(-102%);visibility:hidden;transition:transform .2s,visibility .2s}
+ .open .side{transform:none;visibility:visible}
+ .open::after{content:"";position:fixed;inset:0;background:#0009;z-index:18}
+}
+</style>
+
+<div class="app" id="app">
+<header class="bar"><button id="menuBtn" type="button" aria-expanded="false" aria-controls="side">เมนู</button><span id="barName">หน้าหลัก</span></header>
+
+<aside class="side" id="side">
+ <a class="brand" href="#home"><span>พุ่งเป้า OTOP<br>ONE Stop Service</span></a>
+ <nav aria-label="เมนูหลัก">
+  <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg>หน้าหลัก</a>
+  <a href="#fda"><svg viewBox="0 0 24 24"><path d="M8 3h8M9 3v4l-2 3v10h10V10l-2-3V3M7 13h10v4H7"/></svg>อย.</a>
+  <a href="#tcps"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m9.5 9 1.8 1.8L14.8 7.500M8.500 14 7 21l5-2.500L17 21l-1.500-7"/></svg>มผช.</a>
+  <a href="#fund"><svg viewBox="0 0 24 24"><path d="M9 4h6l-1.500 4h-3zM10.500 8C6 10 4 14 4 17c0 2.500 2 4 4 4h8c2 0 4-1.500 4-4 0-3-2-7-6.500-9M12 12v5M10 14.500h4"/></svg>แหล่งทุน</a>
+  <a href="#info"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>ข้อมูลอื่นๆ ที่เกี่ยวข้อง</a>
+  <a href="#advice"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4zM9.800 9a2.200 2.200 0 1 1 3 2c-.6.300-.8.600-.8 1M12 13.600v.100"/></svg>คำแนะนำ (ถาม–ตอบ)</a>
+  <a href="#shopee"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0M9 13h6"/></svg>Shopee</a>
+  <a href="#thaiplus"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 9v6M9 12h6"/></svg>Thai พลัส</a>
+ </nav>
+ <nav class="prep" aria-label="เครื่องมือเตรียมข้อมูล">
+  <a href="#drive"><svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3zM12 11v5M9.500 13.500 12 11l2.500 2.500"/></svg>เตรียมโฟลเดอร์ไดรฟ์</a>
+ </nav>
+</aside>
+
+<main id="main">
+<style>
+#main{container-type:inline-size;display:flex;flex-direction:column}
+.pad{padding:clamp(26px,4cqw,48px) clamp(16px,4.500cqw,56px)}
+.pad>*{max-width:1120px}
+.soft{background:var(--soft)}
+.hero{background:var(--lac);color:#fff;display:grid;overflow:hidden}
+.hero .t{padding:clamp(24px,4cqw,52px) clamp(16px,4.500cqw,56px) 18px}
+.hero h1{font-size:clamp(32px,5.600cqw,52px);line-height:1.22}
+.hero p{font-size:18px;margin:12px 0 18px;max-width:44ch}
+.hero .btn{background:var(--mari);color:#3b0717}
+.hero .g2{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff99}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.hero svg{display:block;width:100%;height:auto;max-height:440px;align-self:end}
+@container(min-width:860px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.hero .t{padding-right:0}}
+.cloth{height:22px;background:repeating-linear-gradient(90deg,#fff 0 6px,transparent 6px 14px,var(--mari) 14px 18px,transparent 18px 40px),repeating-linear-gradient(0deg,#ffffff66 0 4px,transparent 4px 9px),var(--deep)}
+.due{list-style:none;margin:0;padding:0}
+.due li{display:grid;grid-template-columns:116px minmax(0,1fr);gap:4px 18px;padding:14px 0;border-top:1.5px solid var(--line);align-items:baseline}
+.due b{font:800 25px/1.2 K2D,Tahoma,sans-serif;color:var(--lact)}.due b i{font:600 15px Sarabun,sans-serif;display:block}
+.due .past b{color:var(--mut)}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.path li{position:relative;padding:0 0 24px 46px}
+.path li::before{content:"";position:absolute;left:4px;top:5px;width:20px;height:20px;background:var(--mari);transform:rotate(45deg);border:4px solid var(--lac);border-radius:3px}
+.path li:not(:last-child)::after{content:"";position:absolute;left:13px;top:32px;bottom:2px;width:3px;background:var(--lac)}
+.path p{margin:2px 0}
+@container(min-width:820px){.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
+.two>div+div{margin-top:36px}@container(min-width:820px){.two>div+div{margin-top:0}}
+</style>
+
+<!-- 1 หน้าหลัก -->
+<section data-page="home">
+ <div class="hero">
+  <div class="t">
+   <h1>พุ่งเป้า OTOP ONE&nbsp;Stop Service</h1>
+   <p>มาตรฐาน ทุน และช่องทางขาย สำหรับผู้ผลิตสินค้าชุมชน รวมไว้ที่เดียว</p>
+   <div class="row"><a class="btn" href="#advice">ถามคำถาม</a><a class="btn g2" href="#info">เริ่มจากลงทะเบียน OTOP</a></div>
+  </div>
+  <svg viewBox="0 0 600 420" role="img" aria-label="ภาพเป้าลายทอมีลูกธนูปักกลาง ด้านหน้ามีโอ่งดินเผา กระติบไม้ไผ่ ผ้าทอ และขวดน้ำสมุนไพร">
+   <defs>
+    <pattern id="loz" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M13 2 24 13 13 24 2 13z" fill="none" stroke="#9c1040" stroke-width="3"/><path d="M13 9l4 4-4 4-4-4z" fill="#9c1040"/></pattern>
+    <pattern id="bam" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#e2b565"/><path d="M0 4h8M8 12h8" stroke="#b07c2c" stroke-width="4"/><path d="M4 8v8M12 0v8" stroke="#f3d08d" stroke-width="3"/></pattern>
+    <pattern id="mud" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#0f7f79"/><path d="M11 2l8 9-8 9-8-9z" fill="none" stroke="#fff" stroke-width="2.500"/><path d="M11 8l3 3-3 3-3-3z" fill="#ffc233"/></pattern>
+    <clipPath id="jar"><path d="M76 226h92c-4 14 2 22 18 40 26 30 20 88-18 118H76c-38-30-44-88-18-118 16-18 22-26 18-40z"/></clipPath>
+    <clipPath id="kra"><path d="M204 296h108l-8 90h-92z"/></clipPath>
+   </defs>
+   <circle cx="350" cy="196" r="226" fill="#b01a4d"/>
+   <ellipse cx="364" cy="206" rx="168" ry="168" fill="#6f0a2d"/>
+   <circle cx="350" cy="192" r="168" fill="#fff"/><circle cx="350" cy="192" r="168" fill="url(#loz)" opacity=".9"/>
+   <circle cx="350" cy="192" r="126" fill="#9c1040"/><circle cx="350" cy="192" r="92" fill="#fff"/>
+   <circle cx="350" cy="192" r="60" fill="#0f7f79"/><circle cx="350" cy="192" r="28" fill="#ffc233"/>
+   <path d="M356 202 540 66" stroke="#6f0a2d" stroke-opacity=".35" stroke-width="9"/>
+   <path d="M350 192 534 48" stroke="#4a2410" stroke-width="8" stroke-linecap="round"/><path d="M350 190 532 47" stroke="#c98a4b" stroke-width="3"/>
+   <path d="M500 74l8-44 46-28-10 40z" fill="#ffc233"/><path d="M500 74l44-8 34-42-38 18z" fill="#fff"/>
+   <path d="M0 384h600v36H0z" fill="#6f0a2d"/><path d="M0 380h600v8H0z" fill="#ffc233"/>
+   <g clip-path="url(#jar)"><path d="M30 220h190v170H30z" fill="#c65a33"/><path d="M140 220h90v170h-110c36-40 44-110 20-170z" fill="#9a3d20"/><path d="M60 270c-16 24-14 60 4 86" stroke="#f0a27e" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M36 300h180M36 314h180" stroke="#ffd9b8" stroke-width="3" stroke-dasharray="10 6"/></g>
+   <path d="M68 214h108v14H68z" rx="4" fill="#dd7a50"/>
+   <g clip-path="url(#kra)"><path d="M200 290h120v100H200z" fill="url(#bam)"/><path d="M276 290h50v100h-60z" fill="#7a4d12" opacity=".35"/></g>
+   <path d="M198 288c0-34 20-48 60-48s60 14 60 48z" fill="#d29d47"/><path d="M276 242c28 4 42 18 42 46h-34c4-18 2-34-8-46z" fill="#a87626"/><path d="M194 284h128v13H194z" fill="#f1cd86"/>
+   <path d="M232 240c-4-26 56-26 52 0" fill="none" stroke="#4a2410" stroke-width="5"/>
+   <path d="M346 330h126c10 0 10 20 0 20H346zM340 356h138c10 0 10 26 0 26H340z" fill="url(#mud)"/><path d="M346 330c-14 0-14 20 0 20M340 356c-16 0-16 26 0 26" fill="#0a5a56"/><path d="M340 378h140v4H340z" fill="#0a5a56"/>
+   <path d="M514 246h26v30c20 12 24 24 24 40v66h-74v-66c0-16 4-28 24-40z" fill="#8fc23f"/><path d="M544 284c14 10 20 20 20 32v66h-22v-66c0-14-2-24-8-34z" fill="#5f9022"/><path d="M510 234h34v16h-34z" fill="#fff"/><path d="M490 318h74v42h-74z" fill="#fff"/><path d="M527 324c12 8 12 22 0 30-12-8-12-22 0-30z" fill="#5f9022"/><path d="M500 300v-6c2-8 6-12 12-16" stroke="#dff2b4" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </svg>
+ </div>
+ <div class="cloth"></div>
+ <div class="pad two">
+  <div>
+   <h2>เส้นทางของสินค้าหนึ่งชิ้น</h2>
+   <ol class="path">
+    <li><h3><a href="#info">ลงทะเบียนผู้ผลิต OTOP</a></h3><p>ยื่นที่สำนักงานพัฒนาชุมชนอำเภอ ใช้เวลาประมาณ 75 วัน</p></li>
+    <li><h3>ขอมาตรฐานให้ตรงประเภทสินค้า</h3><p>อาหารแปรรูปเริ่มที่ <a href="#fda">อย.</a> ส่วนผ้า จักสาน ของใช้ และอาหารที่มีมาตรฐานประกาศไว้ ขอ <a href="#tcps">มผช.</a> ได้โดยไม่เสียค่าธรรมเนียม</p></li>
+    <li><h3><a href="#fund">หาทุน</a></h3><p>เริ่มจากกองทุนในหมู่บ้าน แล้วจึงไปธนาคารของรัฐ</p></li>
+    <li><h3>เปิดช่องทางขาย</h3><p>ขายออนไลน์ผ่าน <a href="#shopee">Shopee</a> และเตรียมร้านให้พร้อมรับโครงการรัฐแบบ <a href="#thaiplus">Thai พลัส</a></p></li>
+   </ol>
+  </div>
+  <div>
+   <h2>วันที่ควรจำ</h2>
+   <ul class="due" id="due"></ul>
+  </div>
+ </div>
+</section>
+
+<style>
+.head{background:var(--lac);color:#fff}.head h1{font-size:clamp(32px,4.600cqw,44px)}.head p{font-size:18px;margin:8px 0 0;max-width:62ch}
+.head .pad{padding-block:clamp(24px,3.400cqw,40px)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;margin-bottom:38px}
+.figs b{display:block;font:800 34px/1.25 K2D,Tahoma,sans-serif;color:var(--lact)}.figs span{font-size:15px;color:var(--mut);display:block;line-height:1.5}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 22px 56px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;display:grid;place-items:center;background:var(--mari);color:#3b0717;font:800 19px/1 K2D,Tahoma,sans-serif;border-radius:6px}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:17px;top:42px;bottom:6px;width:2px;background:var(--line)}
+.steps p{margin:2px 0 0}
+.chk{list-style:none;margin:0 0 14px;padding:0}.chk label{display:flex;gap:12px;padding:9px 0;min-height:44px;cursor:pointer;border-top:1px solid var(--line)}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin:3px 0 0;accent-color:#9c1040}.chk input:checked+span{color:var(--mut);text-decoration:line-through}
+.cnt{font-weight:700;color:var(--lact)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}th,td{text-align:start;padding:12px 14px 12px 0;border-top:1.5px solid var(--line);vertical-align:top}th{font-weight:700;color:var(--lact);border-top:0}
+.num{white-space:nowrap;font-weight:700}
+.note{background:var(--mari);color:#3b0717;padding:16px 18px;border-radius:8px;margin:0 0 28px;max-width:none}.note a{color:#3b0717}.note b{font-weight:700}
+.gap{margin-top:40px}
+@container(max-width:620px){.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-top:1.5px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td[data-l]::before{content:attr(data-l) " ";font-weight:700;color:var(--lact)}}
+</style>
+
+<!-- 2 อย. -->
+<section data-page="fda" hidden>
+ <div class="head"><div class="pad"><h1>อย. ขออนุญาตผลิตอาหาร</h1><p>ต้องผ่านสถานที่ผลิตก่อน จึงขอเลขสารบบอาหารของแต่ละสินค้าได้ ผู้ผลิตต่างจังหวัดติดต่อสาธารณสุขจังหวัด (สสจ.) ได้เลย</p></div></div>
+ <div class="pad">
+  <div class="figs">
+   <div><b>4,000 บาท</b><span>ค่าตรวจ 3,000 + ค่าคำขอ 1,000 สำหรับรายเล็ก (ไม่เกิน 5 แรงม้า คนงาน 1–6 คน)</span></div>
+   <div><b>70 วันทำการ</b><span>ขั้นตรวจประเมินสถานที่ หากเป็นไปตามเกณฑ์</span></div>
+   <div><b>16 วันทำการ</b><span>ขั้นออกเลขสถานที่ผลิต หากเป็นไปตามเกณฑ์</span></div>
+  </div>
+  <div class="two">
+   <div><h2>ขั้นตอน</h2>
+    <ol class="steps">
+     <li><h3>ปรึกษา สสจ. ก่อนลงทุน</h3><p>ให้เจ้าหน้าที่ดูว่าสินค้าเป็นอาหารประเภทใด และดูแบบแปลนก่อนต่อเติมอาคาร จะได้ไม่ต้องแก้ซ้ำ</p></li>
+     <li><h3>เตรียมสถานที่ตาม GMP 420</h3><p>เกณฑ์สุขลักษณะพื้นฐาน ทั้งอาคาร อุปกรณ์ น้ำใช้ การควบคุมการผลิต และสุขลักษณะคนทำงาน</p></li>
+     <li><h3>เปิดบัญชีระบบออนไลน์</h3><p>ยืนยันตัวตนผ่าน OPEN ID แล้วเปิดสิทธิ์ใช้ระบบ e-Submission พร้อมทำฐานข้อมูลผู้ประกอบการ</p></li>
+     <li><h3>ขอตรวจสถานที่</h3><p>ยื่นผ่าน e-Submission จ่าย 3,000 บาท แล้วรอนัดตรวจ เมื่อผ่านจะได้ผลตรวจประเมิน (Audit Report)</p></li>
+     <li><h3>ขอเลขสถานที่ผลิต</h3><p>รายเล็กยื่นแบบ สบ.1 และได้ใบสำคัญ สบ.1/1 ส่วนที่เข้าข่ายโรงงานยื่นแบบ อ.1</p></li>
+     <li><h3>ขอเลขสารบบอาหารของสินค้า</h3><p>อาหารหลายประเภทใช้แบบ สบ.5 (จดทะเบียนหรือแจ้งรายละเอียด) บางประเภทต้องขึ้นทะเบียนตำรับ ให้ สสจ. ยืนยันแบบที่ถูกต้อง</p></li>
+     <li><h3>ทำฉลากและผลิตตามที่ได้รับอนุญาต</h3><p>แสดงเลขสารบบอาหาร 13 หลักบนฉลากภาษาไทย และรักษามาตรฐานสถานที่ไว้ตลอด</p></li>
+    </ol>
+   </div>
+   <div><h2>เอกสารที่ควรเตรียม</h2>
+    <ul class="chk" data-k="fda">
+     <li data-c="id">สำเนาบัตรประชาชนและทะเบียนบ้านของผู้ขอ</li><li data-c="house">สำเนาทะเบียนบ้านของสถานที่ผลิต และหลักฐานสิทธิ์ใช้สถานที่</li><li data-c="ce">หนังสือจดทะเบียนวิสาหกิจชุมชน หรือทะเบียนพาณิชย์ (ถ้ามี)</li><li data-c="map">แผนที่ตั้งและแบบแปลนสถานที่ผลิต</li><li data-c="mach">รายการเครื่องจักร แรงม้า และจำนวนคนงาน</li><li data-c="recipe">สูตรส่วนประกอบเป็นร้อยละ และขั้นตอนการผลิต</li><li data-c="water">ผลตรวจน้ำใช้หรือผลวิเคราะห์สินค้า (ตามประเภทอาหาร)</li><li data-c="label">ร่างฉลากสินค้า</li>
+    </ul>
+    <p class="sm">รายการนี้ใช้เตรียมตัวเบื้องต้น แบบตรวจสอบคำขอของ อย. คือรายการที่ใช้จริง</p>
+    <h2 class="gap">ค่าตรวจตามขนาดกิจการ</h2>
+    <table><thead><tr><th>แรงม้า หรือคนงาน</th><th>บาท</th></tr></thead><tbody>
+     <tr><td>ไม่เกิน 5 แรงม้า และ 1–6 คน</td><td class="num">3,000</td></tr><tr><td>มากกว่า 5–20 แรงม้า หรือ 7–50 คน</td><td class="num">5,000</td></tr><tr><td>มากกว่า 20–50 แรงม้า หรือ 51–100 คน</td><td class="num">10,000</td></tr><tr><td>มากกว่า 50–100 แรงม้า หรือ 101–200 คน</td><td class="num">15,000</td></tr><tr><td>เกิน 100 แรงม้า หรือเกิน 200 คน</td><td class="num">20,000</td></tr></tbody></table>
+    <p class="sm" style="margin-top:12px">เข้าข่ายโรงงานเมื่อมีเครื่องจักรตั้งแต่ 50 แรงม้า หรือคนงานตั้งแต่ 50 คน ค่าใช้จ่ายข้างต้นยังไม่รวมค่าวิเคราะห์ในห้องปฏิบัติการและค่าปรับปรุงอาคาร</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 มผช. -->
+<section data-page="tcps" hidden>
+ <div class="head"><div class="pad"><h1>มผช. มาตรฐานผลิตภัณฑ์ชุมชน</h1><p>รับรองโดย สมอ. ขอได้ทั้งรายบุคคลและกลุ่ม ยื่นที่อุตสาหกรรมจังหวัด (สอจ.) หรือออนไลน์</p></div></div>
+ <div class="pad">
+  <div class="figs">
+   <div><b>ไม่เสียค่าธรรมเนียม</b><span>ตามคู่มือประชาชนของ สมอ.</span></div>
+   <div><b>3 ปี</b><span>อายุใบรับรอง</span></div>
+   <div><b>1 ต.ค.–30 มิ.ย.</b><span>ช่วงรับคำขอของแต่ละปี</span></div>
+  </div>
+  <div class="two">
+   <div><h2>ขั้นตอน</h2>
+    <ol class="steps">
+     <li><h3>ค้นว่าสินค้ามีมาตรฐานประกาศแล้วหรือยัง</h3><p>ขอได้เฉพาะสินค้าที่มีประกาศ มผช. อ่านเกณฑ์คุณภาพ การบรรจุ และฉลากของสินค้านั้นให้ครบ</p></li>
+     <li><h3>ยื่นคำขอ</h3><p>กรอกแบบ มผช.ป (มช.1) ที่ สอจ. จังหวัดที่ผลิต ผู้ผลิตในกรุงเทพฯ ยื่นที่ สมอ. หรือยื่นออนไลน์ผ่าน e-Certify</p></li>
+     <li><h3>ตรวจเอกสาร ประมาณ 1 วัน</h3><p>ถ้าไม่ครบ เจ้าหน้าที่จะกำหนดเวลาให้ส่งเพิ่ม พ้นกำหนดจะส่งคำขอคืน</p></li>
+     <li><h3>ตรวจสถานที่และทดสอบตัวอย่าง ประมาณ 34 วัน</h3><p>เจ้าหน้าที่นัดตรวจและเก็บตัวอย่าง หากไม่ผ่านจะได้เวลาปรับปรุง เวลาที่ห้องปฏิบัติการใช้อาจไม่นับรวม</p></li>
+     <li><h3>ออกใบรับรอง ประมาณ 14 วัน</h3><p>ใช้เครื่องหมาย มผช. บนสินค้าได้ สมอ. อาจสุ่มตรวจระหว่างอายุใบรับรอง</p></li>
+    </ol>
+   </div>
+   <div><h2>เอกสารที่ควรเตรียม</h2>
+    <ul class="chk" data-k="tcps">
+     <li data-c="form">แบบคำขอ มผช.ป (มช.1)</li><li data-c="id">บัตรประชาชนและสำเนาทะเบียนบ้าน</li><li data-c="otop">ใบลงทะเบียนผู้ผลิต ผู้ประกอบการ OTOP (ถ้ามี)</li><li data-c="ce">ทะเบียนวิสาหกิจชุมชน หรือทะเบียนกลุ่มอาชีพ (กรณีกลุ่ม)</li><li data-c="corp">หนังสือรับรองนิติบุคคลหรือทะเบียนพาณิชย์ (ถ้ามี)</li><li data-c="poa">หนังสือมอบอำนาจ (กรณีให้ผู้อื่นยื่นแทน)</li><li data-c="fda">ใบอนุญาตเฉพาะสินค้า เช่น เลข อย. ใบรับจดแจ้งเครื่องสำอาง ใบอนุญาตผลิตสุรา</li><li data-c="pic">รูปตัวอย่างผลิตภัณฑ์ 3 รูป (กรณียื่นออนไลน์)</li>
+    </ul>
+    <h2 class="gap">ใครขอได้</h2>
+    <p>ผู้ผลิตตัวจริงที่เป็นบุคคลทั่วไป กลุ่มผู้ผลิตชุมชนหรือวิสาหกิจชุมชนที่จดทะเบียน หรือนิติบุคคลที่ลงทะเบียนเป็นผู้ประกอบการ OTOP</p>
+    <p>สอบถาม: กองบริหารมาตรฐานผลิตภัณฑ์ชุมชน สมอ. โทร 0 2430 6827 ต่อ 1601</p>
+    <h2 class="gap">อย. กับ มผช. ต่างกันอย่างไร</h2>
+    <p>อย. เป็นการอนุญาตตามกฎหมายเรื่องความปลอดภัย สินค้าที่กฎหมายกำหนดต้องมีก่อนขาย ส่วน มผช. เป็นการรับรองคุณภาพโดยสมัครใจ อาหารแปรรูปจึงควรทำ อย. ให้เสร็จก่อน แล้วขอ มผช. เพิ่ม</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 แหล่งทุน -->
+<section data-page="fund" hidden>
+ <div class="head"><div class="pad"><h1>แหล่งทุน หาได้จากไหนบ้าง</h1><p>เริ่มจากกองทุนที่คนในชุมชนบริหารเอง เพราะอยู่ใกล้และถามกรรมการได้โดยตรง วงเงินใหญ่ขึ้นค่อยไปธนาคารของรัฐ</p></div></div>
+ <div class="pad">
+  <h2>ในชุมชน</h2>
+  <table class="stack"><thead><tr><th>แหล่ง</th><th>เหมาะกับ</th><th>วงเงินและเงื่อนไข</th><th>ติดต่อ</th></tr></thead><tbody>
+   <tr><td><b>กองทุนหมู่บ้านและชุมชนเมือง</b></td><td data-l="เหมาะกับ:">สมาชิกในหมู่บ้านที่ต้องการเงินหมุนเวียน</td><td data-l="เงื่อนไข:">แต่ละกองทุนกำหนดวงเงินและดอกเบี้ยเอง</td><td data-l="ติดต่อ:">คณะกรรมการกองทุนในหมู่บ้าน</td></tr>
+   <tr><td><b>กองทุนพัฒนาบทบาทสตรี</b></td><td data-l="เหมาะกับ:">สมาชิกกองทุนรวมกลุ่มตั้งแต่ 3 คน ที่ทำอาชีพหรือผ่านการฝึกมาแล้ว</td><td data-l="เงื่อนไข:">ไม่เกิน 200,000 บาทต่อโครงการ คืนภายใน 2 ปี เคยประกาศดอกเบี้ย 3% และช่วงลดเหลือ 0.10% ต่อปี ให้ถามอัตราปัจจุบัน</td><td data-l="ติดต่อ:">สำนักงานพัฒนาชุมชนอำเภอ</td></tr>
+   <tr><td><b>กลุ่มออมทรัพย์เพื่อการผลิต / สถาบันการเงินชุมชน</b></td><td data-l="เหมาะกับ:">สมาชิกที่ออมสม่ำเสมอ</td><td data-l="เงื่อนไข:">ตามระเบียบของแต่ละกลุ่ม</td><td data-l="ติดต่อ:">กรรมการกลุ่ม หรือพัฒนากรตำบล</td></tr>
+  </tbody></table>
+  <h2 class="gap">ธนาคารและกองทุนของรัฐ</h2>
+  <table class="stack"><thead><tr><th>แหล่ง</th><th>เหมาะกับ</th><th>วงเงินและเงื่อนไข</th><th>ติดต่อ</th></tr></thead><tbody>
+   <tr><td><b>SME D Bank สินเชื่อปลุกพลัง SME</b></td><td data-l="เหมาะกับ:">กิจการรายเล็ก ทั้งบุคคลและนิติบุคคล</td><td data-l="เงื่อนไข:">ไม่เกิน 1 ล้านบาทต่อราย ไม่ใช้หลักทรัพย์ ดอกเบี้ย 3% คงที่ 3 ปีแรก ผ่อนสูงสุด 10 ปี รับถึง 30 ธ.ค. 2569 หรือจนวงเงินหมด</td><td data-l="ติดต่อ:">โทร 1357</td></tr>
+   <tr><td><b>ธ.ก.ส.</b></td><td data-l="เหมาะกับ:">เกษตรกร กลุ่มแปรรูป และวิสาหกิจชุมชน</td><td data-l="เงื่อนไข:">มีสินเชื่อธุรกิจชุมชนเป็นรอบๆ ถามโครงการที่เปิดอยู่</td><td data-l="ติดต่อ:">สาขาในอำเภอ หรือ 0 2555 0555</td></tr>
+   <tr><td><b>ธนาคารออมสิน</b></td><td data-l="เหมาะกับ:">องค์กรชุมชนและผู้ค้ารายย่อย</td><td data-l="เงื่อนไข:">มีสินเชื่อองค์กรชุมชน อัตราตามประกาศธนาคาร</td><td data-l="ติดต่อ:">สาขาใกล้บ้าน หรือ 1115</td></tr>
+   <tr><td><b>กองทุนพัฒนาเอสเอ็มอีตามแนวประชารัฐ</b></td><td data-l="เหมาะกับ:">กิจการที่ต้องการลงทุนเครื่องจักรหรือยกระดับการผลิต</td><td data-l="เงื่อนไข:">ปี 2569 เปิด 3 สินเชื่อ วงเงินรวม 3,000 ล้านบาท ตรวจว่ายังรับคำขออยู่หรือไม่</td><td data-l="ติดต่อ:">สำนักงานอุตสาหกรรมจังหวัด</td></tr>
+  </tbody></table>
+  <div class="two gap">
+   <div><h2>สิ่งที่ผู้ให้ทุนมักขอดู</h2>
+    <ul class="chk" data-k="fund"><li data-c="plan">แผนใช้เงิน: ซื้ออะไร ราคาเท่าไร ช่วยเพิ่มรายได้อย่างไร</li><li data-c="book">บัญชีรายรับรายจ่าย หรือสมุดบัญชีย้อนหลัง 6 เดือน</li><li data-c="reg">ทะเบียน OTOP หรือทะเบียนวิสาหกิจชุมชน</li><li data-c="std">ใบรับรองมาตรฐานที่มีอยู่ (อย. มผช.)</li><li data-c="minute">รายงานประชุมกลุ่มที่มีมติขอกู้ (กรณีกลุ่ม)</li><li data-c="quote">ใบเสนอราคาเครื่องมือหรือวัตถุดิบ</li></ul></div>
+   <div><h2>ก่อนเซ็นสัญญา</h2><p>ถามให้ครบสี่ข้อ: ดอกเบี้ยหลังพ้นช่วงพิเศษ ค่าธรรมเนียมทั้งหมด ใครต้องค้ำ และจ่ายช้าโดนปรับอย่างไร จากนั้นเทียบค่างวดกับกำไรต่อเดือนจริงของกลุ่ม</p><p>หน่วยงานรัฐไม่เรียกเก็บเงินล่วงหน้าเพื่อให้กู้ผ่าน ถ้ามีคนขอให้โอนก่อน ให้หยุดและโทรถามสาขาเอง</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 ข้อมูลอื่นๆ -->
+<section data-page="info" hidden>
+ <div class="head"><div class="pad"><h1>ข้อมูลอื่นๆ ที่เกี่ยวข้อง</h1><p>การลงทะเบียน OTOP มาตรฐานอื่นที่ช่วยเพิ่มมูลค่า และเบอร์ที่ใช้บ่อย</p></div></div>
+ <div class="pad">
+  <div class="two">
+   <div><h2>ลงทะเบียนผู้ผลิต ผู้ประกอบการ OTOP</h2>
+    <ol class="steps">
+     <li><h3>ถามรอบลงทะเบียน</h3><p>สำนักงานพัฒนาชุมชนอำเภอเปิดรับเป็นช่วงในแต่ละไตรมาส</p></li>
+     <li><h3>กรอกแบบ OTOP 01 และ OTOP 02</h3><p>แบบแรกเป็นข้อมูลผู้ผลิต แบบที่สองเป็นข้อมูลสินค้า</p></li>
+     <li><h3>อำเภอและจังหวัดพิจารณา</h3><p>รวมทั้งกระบวนการประมาณ 75 วัน</p></li>
+    </ol>
+    <h3 style="margin-bottom:8px">เอกสาร</h3>
+    <ul class="chk" data-k="info"><li data-c="id">สำเนาบัตรประชาชนและทะเบียนบ้าน</li><li data-c="name">ใบเปลี่ยนชื่อ (ถ้ามี)</li><li data-c="poa">หนังสือมอบอำนาจและรายงานประชุม (กรณีกลุ่ม)</li><li data-c="pic">ภาพถ่ายสินค้าทุกรายการ ขนาด 4×6 นิ้วหรือไฟล์ดิจิทัล</li><li data-c="lic">ใบอนุญาตผลิต (กรณีมีกฎหมายกำหนด)</li><li data-c="std">หนังสือรับรองมาตรฐาน (ถ้ามี)</li></ul>
+   </div>
+   <div><h2>มาตรฐานอื่นที่ควรรู้จัก</h2>
+    <table class="stack"><tbody>
+     <tr><td><b>ฮาลาล</b></td><td>อาหารและเครื่องสำอางสำหรับตลาดมุสลิม ติดต่อคณะกรรมการอิสลามประจำจังหวัด</td></tr>
+     <tr><td><b>GI</b></td><td>สิ่งบ่งชี้ทางภูมิศาสตร์ สำหรับสินค้าที่ชื่อเสียงผูกกับพื้นที่ ติดต่อกรมทรัพย์สินทางปัญญา</td></tr>
+     <tr><td><b>ตรานกยูงพระราชทาน</b></td><td>รับรองผ้าไหมไทย ติดต่อกรมหม่อนไหม</td></tr>
+     <tr><td><b>จดแจ้งเครื่องสำอาง</b></td><td>สบู่ ครีม แชมพู ต้องจดแจ้งกับ อย. หรือ สสจ. ก่อนผลิตขาย</td></tr>
+     <tr><td><b>ผลิตภัณฑ์สมุนไพร</b></td><td>ยาดม ยาหม่อง ลูกประคบ อยู่ใต้กฎหมายผลิตภัณฑ์สมุนไพร ไม่ใช่เลขสารบบอาหาร</td></tr>
+     <tr><td><b>Organic Thailand</b></td><td>สินค้าเกษตรอินทรีย์ ติดต่อหน่วยงานเกษตรในจังหวัด</td></tr></tbody></table>
+    <h2 class="gap">เบอร์ที่ใช้บ่อย</h2>
+    <table><tbody><tr><td>สายด่วน อย.</td><td class="num"><a href="tel:1556">1556</a></td></tr><tr><td>มผช. (สมอ.)</td><td class="num">0 2430 6827 ต่อ 1601</td></tr><tr><td>กรมพัฒนาธุรกิจการค้า (ทะเบียนพาณิชย์)</td><td class="num"><a href="tel:1570">1570</a></td></tr><tr><td>ศูนย์บริการประชาชน</td><td class="num"><a href="tel:1111">1111</a></td></tr></tbody></table>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.chat{display:grid;gap:14px;max-width:820px!important;margin-bottom:18px}
+.q,.a{padding:12px 16px;border-radius:12px;max-width:92%}.q{justify-self:end;background:var(--lac);color:#fff}.a{background:var(--soft)}.a p{margin:0 0 8px}.a p:last-child{margin:0}
+.askf{display:flex;gap:10px;max-width:820px!important;margin-bottom:16px}.askf input{flex:1}.askf button{flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:820px!important}.chips button{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:400;font-size:16px;padding:8px 14px;text-align:start}
+</style>
+<!-- 6 คำแนะนำ -->
+<section data-page="advice" hidden>
+ <div class="head"><div class="pad"><h1>คำแนะนำ ถาม–ตอบเบื้องต้น</h1><p>พิมพ์คำถามเป็นภาษาพูดได้ ระบบค้นคำตอบจากข้อมูลในแอปนี้เท่านั้น ถ้าไม่มีจะบอกตรงๆ</p></div></div>
+ <div class="pad">
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <form class="askf" id="askForm"><input id="askIn" aria-label="คำถาม" placeholder="เช่น ขอ อย. เสียเงินเท่าไร" autocomplete="off"><button>ถาม</button></form>
+  <div class="chips" id="chips"></div>
+ </div>
+</section>
+
+<style>
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-bottom:16px}.calc label{font-size:15px;color:var(--mut)}
+.res{font:800 34px/1.3 K2D,Tahoma,sans-serif;color:var(--lact)}
+</style>
+<!-- 7 Shopee -->
+<section data-page="shopee" hidden>
+ <div class="head"><div class="pad"><h1>ขายบน Shopee</h1><p>เปิดร้านไม่มีค่าใช้จ่าย แต่ถูกหักจากยอดขายทุกออเดอร์ จึงต้องคิดราคาให้ครอบค่าธรรมเนียมตั้งแต่แรก</p></div></div>
+ <div class="pad">
+  <p class="note"><b>มีโครงการลดค่าธรรมเนียมถึง 31 พ.ค. 2570</b> ร้านรอบที่ 2 ทราบผล 29 ธ.ค. 2569 และเริ่มใช้สิทธิ 1 ม.ค. 2570 ดูคำเชิญลงทะเบียนในการแจ้งเตือนของ Shopee หรือ Seller Centre</p>
+  <div class="two">
+   <div><h2>เปิดร้าน</h2>
+    <ol class="steps">
+     <li><h3>สมัครบัญชีผู้ขาย</h3><p>ใช้เบอร์มือถือสมัครในแอป Shopee หรือ Seller Centre</p></li>
+     <li><h3>ยืนยันตัวตน</h3><p>ใช้บัตรประชาชนและบัญชีธนาคารที่เป็นชื่อเดียวกัน</p></li>
+     <li><h3>ตั้งค่าขนส่งและที่อยู่รับสินค้า</h3><p>เลือกขนส่งที่มีจุดรับใกล้หมู่บ้าน และลองแพ็กสินค้าแตกง่ายก่อนขายจริง</p></li>
+     <li><h3>ลงสินค้าชิ้นแรก</h3><p>ถ่ายรูปพื้นหลังสะอาด บอกขนาด น้ำหนัก วัตถุดิบ ที่มา ถ้าเป็นอาหารให้ใส่เลข อย. และวันหมดอายุ</p></li>
+     <li><h3>ดูแลออเดอร์</h3><p>ส่งให้ทันกำหนดและตอบแชตเร็ว เพราะมีผลต่อคะแนนร้าน</p></li>
+    </ol>
+    <h2>เตรียมก่อนสมัคร</h2>
+    <ul class="chk" data-k="shopee"><li data-c="id">บัตรประชาชน</li><li data-c="tel">เบอร์มือถือสำหรับรับรหัส OTP</li><li data-c="bank">บัญชีธนาคารชื่อเดียวกับผู้สมัคร</li><li data-c="ec">ทะเบียนพาณิชย์อิเล็กทรอนิกส์ (ต้องใช้ถ้าจะขอลดค่าธรรมเนียม)</li><li data-c="pic">รูปสินค้าอย่างน้อย 3 มุม</li><li data-c="story">เรื่องเล่าของสินค้าและชุมชน 3–4 บรรทัด</li></ul>
+   </div>
+   <div><h2>ลองคิดเงินที่เหลือต่อชิ้น</h2>
+    <div class="calc"><label for="cP">ราคาขาย (บาท)<input id="cP" type="number" inputmode="decimal" min="0" value="199"></label><label for="cC">ต้นทุนรวมแพ็ก (บาท)<input id="cC" type="number" inputmode="decimal" min="0" value="110"></label><label for="cR">ค่าธรรมเนียมขาย (%)<input id="cR" type="number" inputmode="decimal" min="0" step="0.01" value="13.91"></label></div>
+    <div class="res" id="cOut"></div><p class="sm" id="cSub"></p>
+    <p class="sm">ตัวเลขเริ่มต้นเป็นตัวอย่าง คิดรวมค่าธุรกรรม 3.21% และค่าระบบ 1.07 บาทต่อออเดอร์ ยังไม่รวมโปรแกรมส่งฟรีหรือค่าโฆษณา</p>
+    <h2 class="gap">ใครได้ลดค่าธรรมเนียม</h2>
+    <table><tbody><tr><td>วันที่เปิดร้าน</td><td>ก่อน 30 ก.ย. 2569</td></tr><tr><td>ยอดขายบุคคลธรรมดา</td><td>ไม่เกิน 1.8 ล้านบาทต่อปี</td></tr><tr><td>รายได้นิติบุคคล</td><td>ไม่เกิน 3.5 ล้านบาทต่อปี</td></tr><tr><td>ทะเบียน</td><td>ทะเบียนพาณิชย์อิเล็กทรอนิกส์</td></tr><tr><td>อัตราหลังลด</td><td>8.03–13.91% จากเดิมสูงสุด 19.26% ยกเว้นสินค้าอิเล็กทรอนิกส์</td></tr></tbody></table>
+    <p class="sm" style="margin-top:12px">อัตราเปลี่ยนหลายครั้งในปี 2569 ตรวจอัตราของหมวดสินค้าตนเองใน Seller Centre ก่อนตั้งราคา</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 Thai พลัส -->
+<section data-page="thaiplus" hidden>
+ <div class="head"><div class="pad"><h1>Thai พลัส (ไทยช่วยไทย พลัส 60/40)</h1><p>โครงการร่วมจ่ายที่รัฐช่วยสูงสุด 60% ผู้ซื้อใช้แอปเป๋าตัง ร้านค้ารับเงินผ่านแอปถุงเงิน</p></div></div>
+ <div class="pad">
+  <p class="note"><b>โครงการสิ้นสุดแล้วเมื่อ 30 พ.ย. 2569 เวลา 23.00 น.</b> ข่าวต้นเดือน ธ.ค. 2569 ยังไม่พบการประกาศเฟส 3 ตอนนี้จึงเป็นช่วงเตรียมร้านให้พร้อมสำหรับรอบถัดไป หากมี</p>
+  <div class="figs"><div><b>เฟสแรก</b><span>1 มิ.ย.–30 ก.ย. 2569 รับสมัครร้านใหม่ถึง 31 ก.ค. ที่สาขากรุงไทย</span></div><div><b>เฟสเพิ่มเติม</b><span>1 ต.ค.–30 พ.ย. 2569 ไม่เปิดรับร้านค้ารายใหม่</span></div><div><b>1.02 ล้านร้าน</b><span>ร้านค้าที่ครอบคลุมในเฟสเพิ่มเติม</span></div></div>
+  <div class="two">
+   <div><h2>ร้านแบบไหนเข้าร่วมได้ในรอบที่ผ่านมา</h2>
+    <table class="stack"><tbody><tr><td class="num">เข้าได้</td><td>ร้านอาหาร เครื่องดื่ม และสินค้าทั่วไปของบุคคลสัญชาติไทย ร้าน OTOP ร้านธงฟ้า ร้านของวิสาหกิจชุมชน และร้านของกองทุนหมู่บ้าน</td></tr><tr><td class="num">มีเงื่อนไข</td><td>นิติบุคคลขนาดเล็กที่ยื่น ภ.ง.ด.50 และมีรายได้ไม่เกิน 1.8 ล้านบาท</td></tr><tr><td class="num">เข้าไม่ได้</td><td>ร้านสะดวกซื้อแฟรนไชส์ นวด สปา ทำเล็บ ทำผม และผู้เคยถูกระงับสิทธิหรือเรียกเงินคืนในโครงการคนละครึ่ง</td></tr></tbody></table>
+    <h2 class="gap">ระวังข่าวปลอม</h2><p>ข้อความที่ว่าจะแจก 1,000 บาทต่ออีก 3 เดือนถึงปีใหม่ กระทรวงการคลังยืนยันแล้วว่าไม่จริง อย่ากดลิงก์ลงทะเบียนที่ส่งต่อกันมา</p>
+   </div>
+   <div><h2>เตรียมร้านไว้ก่อน</h2>
+    <ul class="chk" data-k="thaiplus"><li data-c="ktb">เปิดบัญชีธนาคารกรุงไทยในชื่อผู้ประกอบการ</li><li data-c="app">ติดตั้งและอัปเดตแอปถุงเงิน</li><li data-c="reg">มีทะเบียนวิสาหกิจชุมชน ทะเบียนพาณิชย์ หรือทะเบียน OTOP</li><li data-c="shop">ถ่ายรูปหน้าร้าน ป้ายร้าน และสินค้าที่ขายจริง</li><li data-c="cert">รู้จักผู้รับรองกิจการในพื้นที่ เผื่อไม่พบชื่อในฐานข้อมูลรัฐ</li><li data-c="price">ติดป้ายราคาชัดเจน</li></ul>
+    <p>รอบที่ผ่านมา ร้านที่ไม่อยู่ในฐานข้อมูลรัฐต้องให้เจ้าหน้าที่มหาดไทยหรือ กทม. ยืนยันก่อน</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.fold{border-top:1.5px solid var(--line);padding:18px 0;display:grid;gap:6px 24px}
+.fold h3{display:flex;gap:10px;align-items:center}.fold h3 svg{width:26px;height:26px;flex:none}.fold p{margin:0}
+.fold .in{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fold .in input{flex:1 1 220px}
+@container(min-width:820px){.fold{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+.form3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end;margin-bottom:12px}.form3 label{font-size:15px;color:var(--mut)}
+.msg{min-height:1.65em;color:var(--lact);font-weight:600}
+</style>
+<!-- เตรียมไดรฟ์ -->
+<section data-page="drive" hidden>
+ <div class="head"><div class="pad"><h1>เตรียมโฟลเดอร์ไดรฟ์</h1><p>สร้างโฟลเดอร์ตามชื่อด้านล่างใน Google Drive วางไฟล์ แล้วนำลิงก์แชร์มาใส่ ปุ่มเปิดโฟลเดอร์จะขึ้นในหน้านั้นทันที</p></div></div>
+ <div class="pad">
+  <div class="row" style="margin-bottom:10px"><button type="button" id="cpNames">คัดลอกชื่อโฟลเดอร์ทั้งหมด</button><button type="button" class="ghost" id="cpSet">คัดลอกค่าที่ตั้งไว้</button></div>
+  <p class="msg" id="msg" role="status"></p>
+  <div id="folds"></div>
+  <h2 class="gap">เพิ่มคู่มือของคุณเอง</h2>
+  <form id="manForm"><div class="form3"><label for="mN">ชื่อคู่มือ<input id="mN" required></label><label for="mU">ลิงก์ (ขึ้นต้น https://)<input id="mU" type="url" required placeholder="https://drive.google.com/..."></label><label for="mS">แสดงในหน้า<select id="mS"></select></label><button>เพิ่มคู่มือ</button></div></form>
+  <h2 class="gap">ย้ายค่าไปเครื่องอื่น</h2>
+  <p>ลิงก์และคู่มือที่เพิ่มถูกเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น คนอื่นที่เปิดแอปจะยังไม่เห็น ให้กด “คัดลอกค่าที่ตั้งไว้” แล้ววางในช่องนี้บนเครื่องอื่น หรือส่งให้ผู้ดูแลใส่ในไฟล์ถาวร</p>
+  <label for="impT" class="sm">วางค่าที่คัดลอกมา</label><textarea id="impT" rows="3"></textarea><p style="margin-top:10px"><button type="button" class="ghost" id="impB">นำค่าเข้า</button></p>
+ </div>
+</section>
+
+<style>
+.dl{background:var(--soft)}.dl .pad{padding-block:22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.dl p{margin:0}
+.man{background:var(--deep);color:#fff;margin-top:auto}.man h2{color:#fff}.man a{color:#fff}
+.mans{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:36px}
+.mans li{border-top:1px solid #ffffff40;padding:12px 0;display:flex;gap:12px;align-items:start;justify-content:space-between}.mans a{font-weight:600}.mans small{display:block;color:#f3cbd7}
+.mans button{background:#ffffff24;font-size:15px;padding:6px 12px;flex:none}
+.man .top{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;margin-bottom:12px}.man .top h2{margin:0}.man .top button{background:#ffffff24}
+.foot{font-size:15px;color:#f3cbd7;margin:22px 0 0}
+</style>
+<div class="dl" id="dl"><div class="pad"></div></div>
+<section class="man" id="manuals"><div class="pad">
+ <div class="top"><h2 id="manT">คู่มือที่เกี่ยวข้อง</h2><button type="button" id="manAll">ดูคู่มือทั้งหมด</button></div>
+ <ul class="mans" id="mans"></ul>
+ <p class="foot">รวบรวมข้อมูลเมื่อ 15 ธ.ค. 2569 เพื่อช่วยเตรียมตัว แอปนี้ไม่ใช่เว็บไซต์ของหน่วยงานที่กล่าวถึง ค่าธรรมเนียม อัตราดอกเบี้ย และกำหนดเวลาเปลี่ยนได้ โปรดยืนยันกับหน่วยงานก่อนยื่น</p>
+</div></section>
+</main>
+</div>
+
+<script>
+{
+/* ========== ส่วนที่แก้ไขได้ง่าย ==========
+   1) ใส่ลิงก์โฟลเดอร์ Google Drive ระหว่างเครื่องหมาย "" เพื่อให้ทุกคนเห็น */
+const DRIVE={home:"",fda:"",tcps:"",fund:"",info:"",advice:"",shopee:"",thaiplus:"",manual:""};
+/* 2) โฟลเดอร์: [รหัส, ชื่อในเมนู, ชื่อโฟลเดอร์, ไฟล์ที่ควรใส่] */
+const F=[
+["home","หน้าหลัก","01_หน้าหลัก","ภาพปก โลโก้กลุ่ม ประกาศล่าสุด"],
+["fda","อย.","02_อย","แบบ สบ.1 แบบ สบ.5 เช็กลิสต์ GMP 420 ตัวอย่างแปลน ตัวอย่างฉลาก"],
+["tcps","มผช.","03_มผช","แบบ มช.1 ประกาศมาตรฐานของสินค้า ตัวอย่างคำขอที่กรอกแล้ว"],
+["fund","แหล่งทุน","04_แหล่งทุน","ตารางแหล่งทุน แบบคำขอกู้ ตัวอย่างแผนใช้เงิน"],
+["info","ข้อมูลอื่นๆ ที่เกี่ยวข้อง","05_ข้อมูลอื่นๆ","แบบ OTOP 01 และ 02 ทำเนียบหน่วยงาน ข้อมูลฮาลาลและ GI"],
+["advice","คำแนะนำ (ถาม–ตอบ)","06_คำแนะนำ_ถามตอบ","คำถามที่ชาวบ้านถามบ่อยพร้อมคำตอบ (Word หรือ Sheets)"],
+["shopee","Shopee","07_Shopee","คู่มือเปิดร้าน ตารางคิดราคา รูปสินค้าตัวอย่าง"],
+["thaiplus","Thai พลัส","08_Thai_พลัส","ประกาศโครงการ คู่มือแอปถุงเงิน แบบใบสมัครร้านค้า"],
+["manual","คู่มือ","09_คู่มือ","ไฟล์ PDF คู่มือทั้งหมดที่ใช้ร่วมกันหลายหน้า"]];
+/* 3) คู่มือด้านล่าง: [หน้า, ชื่อ, แหล่ง, ลิงก์] */
+const M=[
+["fda","ขั้นตอนขออนุญาตสถานที่ผลิตอาหาร","กองอาหาร อย.","https://food.fda.moph.go.th/for-entrepreneurs/production-premise"],
+["fda","คู่มือยื่นขอตรวจประเมินสถานที่ (PDF)","กองอาหาร อย.","https://food.fda.moph.go.th/media.php?id=513129183245901824&name=PRODUCE_RCV.pdf"],
+["fda","คู่มือยื่นขออนุญาตสถานที่ผลิต (PDF)","กองอาหาร อย.","https://food.fda.moph.go.th/media.php?id=513129086583971840&name=PRODUCE_NEW.pdf"],
+["fda","หลักเกณฑ์ GMP 420","กองอาหาร อย.","https://food.fda.moph.go.th/gmp-head/category/gmp-420"],
+["fda","คู่มือเตรียมใช้ระบบ e-Submission","กองอาหาร อย.","https://food.fda.moph.go.th/public-information/e-sub-manual"],
+["tcps","คู่มือประชาชน การรับรองมาตรฐานผลิตภัณฑ์ชุมชน","ศูนย์รวมข้อมูลเพื่อติดต่อราชการ","https://info.go.th/procedure/94e56d36-c72a-4af5-8d44-6a3836dd829a/view"],
+["tcps","คู่มือยื่น มผช. ออนไลน์ e-Certify (PDF)","สมอ.","https://www.tisi.go.th/data/divisions/cps/pdf/manual_cps.pdf"],
+["tcps","ผังขั้นตอนการขอรับรอง มผช. (PDF)","สมอ.","https://www.tisi.go.th/data/divisions/cps/pdf/1TCPS_110-3006_2021.pdf"],
+["tcps","หลักเกณฑ์และเงื่อนไขการรับรอง มผช.","สมอ.","https://www.tisi.go.th/website/thaicommunity/cps_condition"],
+["fund","หลักเกณฑ์กองทุนพัฒนาบทบาทสตรี (PDF)","กรมการพัฒนาชุมชน","https://secr.cdd.go.th/file/get/file/111.2025062854e670727336e37573b6f741f9b96d8d011740.pdf"],
+["fund","สินเชื่อดอกเบี้ย 3% ของ SME D Bank","กรมประชาสัมพันธ์","https://www.prd.go.th/th/content/category/detail/id/39/iid/460055"],
+["info","การลงทะเบียนผู้ผลิต ผู้ประกอบการ OTOP","กรมการพัฒนาชุมชน","https://otop.cdd.go.th/otop"],
+["info","แบบฟอร์มลงทะเบียน OTOP 01–04","พัฒนาชุมชนอำเภอท่าวุ้ง","https://thawung.cdd.go.th/th/content/category/detail/id/6/iid/262654"],
+["info","คู่มือปฏิบัติงานโครงการ OTOP ระดับอำเภอ (PDF)","พัฒนาชุมชนจังหวัดนราธิวาส","https://narathiwat.cdd.go.th/th/file/get/file/222.202607273012ef28e59c526fef4e3101bfb82679093505.pdf"],
+["shopee","สร้างบัญชีร้านค้าผ่าน Seller Centre","ศูนย์เรียนรู้ผู้ขาย Shopee","https://seller.shopee.co.th/edu/article/623"],
+["shopee","ค่าธรรมเนียมการทำธุรกรรม","ศูนย์เรียนรู้ผู้ขาย Shopee","https://seller.shopee.co.th/edu/article/404"],
+["shopee","โครงการลดค่าธรรมเนียมการขายสำหรับ SME","ศูนย์เรียนรู้ผู้ขาย Shopee","https://seller.shopee.co.th/edu/article/28717"],
+["thaiplus","มติและเงื่อนไขไทยช่วยไทย พลัส","รัฐบาลไทย","https://www.thaigov.go.th/th/news/164451"],
+["thaiplus","สรุปไทยช่วยไทย พลัส 60/40","กรมประชาสัมพันธ์","https://www.prd.go.th/th/content/category/detail/id/39/iid/505961"]];
+/* 4) วันที่ควรจำ: [ปี ค.ศ., เดือน, วัน, ข้อความ, หน้า] */
+const DUE=[
+[2026,12,29,"Shopee แจ้งผลลดค่าธรรมเนียมรอบที่ 2","shopee"],
+[2026,12,30,"วันสุดท้ายของสินเชื่อปลุกพลัง SME หรือจนวงเงินหมด","fund"],
+[2027,5,31,"สิ้นสุดช่วงลดค่าธรรมเนียม Shopee","shopee"],
+[2027,6,30,"ปิดรับคำขอ มผช. รอบปีงบประมาณ 2570","tcps"],
+[2026,11,30,"Thai พลัส เฟสเพิ่มเติมสิ้นสุด","thaiplus"]];
+/* 5) ถาม–ตอบ: [หน้า, คำถาม, คำสำคัญ (คั่นด้วยช่องว่าง), คำตอบ] */
+const QA=[
+["fda","ขอ อย. มีขั้นตอนอย่างไร","ขั้นตอน ทำยังไง ทำอย่างไร เริ่ม ขอยังไง วิธี","ปรึกษา สสจ. → ปรับสถานที่ตาม GMP 420 → ยื่นขอตรวจผ่าน e-Submission → ได้เลขสถานที่ผลิต (สบ.1/1) → ขอเลขสารบบอาหารของสินค้าแต่ละตัว → ทำฉลาก"],
+["fda","ขอ อย. เสียเงินเท่าไร","เสียเงิน ค่าใช้จ่าย ค่าธรรมเนียม ราคา กี่บาท เท่าไร เท่าไหร่ แพง ฟรี","รายเล็ก (ไม่เกิน 5 แรงม้า คนงาน 1–6 คน) จ่ายค่าตรวจ 3,000 บาท และค่าคำขอ สบ.1 1,000 บาท รวม 4,000 บาท ยังไม่รวมค่าวิเคราะห์สินค้าและค่าปรับปรุงสถานที่"],
+["fda","ขอ อย. ใช้เวลานานไหม","นาน กี่วัน กี่เดือน ระยะเวลา ใช้เวลา","ขั้นตรวจสถานที่ 70 วันทำการ และขั้นออกเลขสถานที่ 16 วันทำการ หากเป็นไปตามเกณฑ์ ถ้าต้องแก้ไขจะเป็น 100 และ 46 วันทำการ"],
+["fda","ขอ อย. ใช้เอกสารอะไร","เอกสาร หลักฐาน เตรียมอะไร ใช้อะไร","บัตรประชาชน ทะเบียนบ้านของผู้ขอและสถานที่ผลิต แบบแปลน รายการเครื่องจักร สูตรและขั้นตอนผลิต และร่างฉลาก มีรายการให้ติ๊กในหน้า อย."],
+["fda","ขอ อย. ยื่นที่ไหน","ที่ไหน ยื่น ติดต่อ สำนักงาน สสจ","ต่างจังหวัดยื่นที่กลุ่มงานคุ้มครองผู้บริโภคและเภสัชสาธารณสุข สสจ. ของจังหวัด กรุงเทพฯ ยื่นที่ศูนย์ One Stop Service ของ อย. จ.นนทบุรี ถามสายด่วน 1556"],
+["fda","ทำอาหารที่บ้านขอ อย. ได้ไหม","บ้าน ครัว ในบ้าน ครัวเรือน ห้องครัว","ขอได้ถ้าแยกพื้นที่ผลิตออกจากที่อยู่อาศัยและผ่านเกณฑ์ GMP 420 นำแบบแปลนไปให้ สสจ. ดูก่อนต่อเติม"],
+["fda","GMP 420 คืออะไร","gmp gmp420 สุขลักษณะ เกณฑ์สถานที่","ประกาศกระทรวงสาธารณสุข ฉบับที่ 420 ว่าด้วยวิธีการผลิต เครื่องมือ และการเก็บรักษาอาหาร สถานที่ผลิตอาหารต้องทำตาม ไม่ว่าจะเข้าข่ายโรงงานหรือไม่"],
+["fda","สบู่ ครีม ยาหม่อง ต้องขอ อย. ไหม","สบู่ ครีม แชมพู เครื่องสำอาง ยาหม่อง ยาดม สมุนไพร ลูกประคบ","ต้องติดต่อ อย. หรือ สสจ. แต่คนละแบบกับอาหาร สบู่และครีมใช้การจดแจ้งเครื่องสำอาง ยาหม่องและลูกประคบอยู่ใต้กฎหมายผลิตภัณฑ์สมุนไพร"],
+["tcps","ขอ มผช. มีขั้นตอนอย่างไร","ขั้นตอน ทำยังไง ทำอย่างไร เริ่ม ขอยังไง วิธี","ตรวจว่าสินค้ามีประกาศ มผช. → ยื่นคำขอที่ สอจ. หรือ e-Certify → เจ้าหน้าที่ตรวจสถานที่และเก็บตัวอย่างทดสอบ → คณะกรรมการอนุมัติและออกใบรับรอง"],
+["tcps","ขอ มผช. เสียเงินไหม","เสียเงิน ค่าใช้จ่าย ค่าธรรมเนียม ราคา กี่บาท เท่าไร เท่าไหร่ ฟรี","ไม่มีค่าธรรมเนียม ตามคู่มือประชาชนของ สมอ."],
+["tcps","ขอ มผช. ใช้เวลากี่วัน","นาน กี่วัน กี่เดือน ระยะเวลา ใช้เวลา","ตรวจเอกสารประมาณ 1 วัน ตรวจสถานที่และตัวอย่าง 34 วัน ออกใบรับรอง 14 วัน เวลาของห้องปฏิบัติการอาจไม่นับรวม"],
+["tcps","ใบรับรอง มผช. มีอายุกี่ปี","อายุ กี่ปี หมดอายุ ต่ออายุ","มีอายุ 3 ปี ควรติดต่อ สอจ. ก่อนหมดอายุ และดูช่วงรับคำขอ 1 ต.ค.–30 มิ.ย."],
+["tcps","มผช. เปิดรับคำขอช่วงไหน","เปิดรับ ช่วงไหน เมื่อไร เมื่อไหร่ เดือนไหน ปิดรับ","1 ตุลาคม ถึง 30 มิถุนายนของทุกปี ในวันและเวลาราชการ"],
+["tcps","ขอ มผช. ใช้เอกสารอะไร","เอกสาร หลักฐาน เตรียมอะไร ใช้อะไร","แบบ มช.1 บัตรประชาชน ทะเบียนบ้าน ใบลงทะเบียน OTOP หรือวิสาหกิจชุมชน และใบอนุญาตเฉพาะสินค้า เช่น เลข อย. สำหรับอาหาร"],
+["tcps","ขอ มผช. ยื่นที่ไหน","ที่ไหน ยื่น ติดต่อ ออนไลน์ อุตสาหกรรมจังหวัด","ยื่นที่สำนักงานอุตสาหกรรมจังหวัดที่สถานที่ผลิตตั้งอยู่ กรุงเทพฯ ยื่นที่ สมอ. หรือยื่นออนไลน์ผ่าน e-Certify โทร 0 2430 6827 ต่อ 1601"],
+["tcps","อย. กับ มผช. ต่างกันอย่างไร","ต่างกัน แตกต่าง เหมือนกัน อันไหนก่อน อะไรก่อน","อย. เป็นการอนุญาตตามกฎหมายเรื่องความปลอดภัย มผช. เป็นการรับรองคุณภาพโดยสมัครใจ ถ้าเป็นอาหารแปรรูป ทำ อย. ก่อนแล้วค่อยขอ มผช."],
+["fund","หาทุนในชุมชนได้จากไหน","ทุน เงินทุน หาทุน ในชุมชน หมู่บ้าน แหล่งทุน กู้ ยืม กู้เงิน","ในชุมชนมีกองทุนหมู่บ้าน กองทุนพัฒนาบทบาทสตรี และกลุ่มออมทรัพย์เพื่อการผลิต ถัดไปคือ ธ.ก.ส. ออมสิน และ SME D Bank"],
+["fund","กองทุนพัฒนาบทบาทสตรีกู้ได้เท่าไร","สตรี ผู้หญิง แม่บ้าน กลุ่มสตรี บทบาทสตรี","ไม่เกิน 200,000 บาทต่อโครงการ รวมกลุ่มสมาชิกตั้งแต่ 3 คน อยู่ในพื้นที่ไม่น้อยกว่า 6 เดือน คืนภายใน 2 ปี ถามอัตราดอกเบี้ยปัจจุบันที่พัฒนาชุมชนอำเภอ"],
+["fund","กู้โดยไม่มีหลักทรัพย์ได้ที่ไหน","ไม่มีหลักทรัพย์ ค้ำประกัน ไม่ค้ำ smedbank smed ล้าน","SME D Bank สินเชื่อปลุกพลัง SME ไม่เกิน 1 ล้านบาทต่อราย ไม่ใช้หลักทรัพย์ ดอกเบี้ย 3% คงที่ 3 ปีแรก รับถึง 30 ธ.ค. 2569 หรือจนวงเงินหมด โทร 1357"],
+["fund","ขอทุนต้องเตรียมอะไร","เอกสาร เตรียมอะไร หลักฐาน แผน","แผนใช้เงิน บัญชีรายรับรายจ่ายย้อนหลัง ทะเบียน OTOP หรือวิสาหกิจชุมชน ใบเสนอราคา และมติที่ประชุมถ้ากู้ในนามกลุ่ม"],
+["fund","วิสาหกิจชุมชนกู้ที่ไหนดี","วิสาหกิจ ธกส ออมสิน ดอกเบี้ย ธนาคาร","เริ่มถามที่ ธ.ก.ส. สาขาในอำเภอ และธนาคารออมสินซึ่งมีสินเชื่อองค์กรชุมชน เทียบดอกเบี้ยหลังพ้นช่วงพิเศษและค่าธรรมเนียมก่อนตัดสินใจ"],
+["info","ลงทะเบียน OTOP ที่ไหน","ลงทะเบียน ลงทะเบียนotop สมัครotop ขึ้นทะเบียน เข้าotop เป็นotop พัฒนาชุมชน","ที่สำนักงานพัฒนาชุมชนอำเภอที่สถานที่ผลิตตั้งอยู่ ใช้เวลาประมาณ 75 วัน ถามรอบรับลงทะเบียนของแต่ละไตรมาสก่อน"],
+["info","ลงทะเบียน OTOP ใช้เอกสารอะไร","เอกสารotop เอกสารลงทะเบียน otop01 otop02 แบบotop","สำเนาบัตรประชาชน ภาพถ่ายสินค้า ใบอนุญาตผลิตถ้ากฎหมายกำหนด ใบรับรองมาตรฐานถ้ามี และหนังสือมอบอำนาจกรณีกลุ่ม พร้อมแบบ OTOP 01 และ 02"],
+["info","สินค้า OTOP มีกี่ประเภท","ประเภท กี่ประเภท กลุ่มสินค้า","5 ประเภท: อาหาร เครื่องดื่ม ผ้าและเครื่องแต่งกาย ของใช้ ของตกแต่งและของที่ระลึก และสมุนไพรที่ไม่ใช่อาหาร"],
+["info","ขอฮาลาลที่ไหน","ฮาลาล halal มุสลิม","ติดต่อสำนักงานคณะกรรมการอิสลามประจำจังหวัด"],
+["shopee","เปิดร้าน Shopee ต้องใช้อะไร","เปิดร้าน สมัคร เอกสาร เตรียมอะไร ขายออนไลน์","บัตรประชาชน เบอร์มือถือรับ OTP บัญชีธนาคารชื่อเดียวกัน และรูปสินค้า สมัครในแอปหรือ Seller Centre ได้เลย ไม่มีค่าเปิดร้าน"],
+["shopee","Shopee หักค่าธรรมเนียมเท่าไร","ค่าธรรมเนียม หัก กี่เปอร์เซ็นต์ gp คอมมิชชัน เท่าไร เท่าไหร่ ค่าใช้จ่าย เสียเงิน","ค่าธรรมเนียมขายต่างกันตามหมวด สูงสุด 19.26% หรือ 8.03–13.91% สำหรับร้านที่ได้สิทธิลด บวกค่าธุรกรรมราว 3.21% และค่าระบบ 1.07 บาทต่อออเดอร์ ลองคิดในหน้า Shopee ได้"],
+["shopee","ขอลดค่าธรรมเนียม Shopee อย่างไร","ลดค่าธรรมเนียม ลดgp ลดค่าgp สิทธิลด ทะเบียนพาณิชย์อิเล็กทรอนิกส์","ร้านต้องเปิดก่อน 30 ก.ย. 2569 ยอดขายไม่เกิน 1.8 ล้านบาทต่อปี (บุคคล) หรือ 3.5 ล้านบาท (นิติบุคคล) และมีทะเบียนพาณิชย์อิเล็กทรอนิกส์ ลงทะเบียนผ่านการแจ้งเตือนในแอปหรือ Seller Centre"],
+["thaiplus","Thai พลัส ยังเปิดอยู่ไหม","เปิดอยู่ ยังเปิด หมดเขต สิ้นสุด เฟส3 เฟสสาม ปิดแล้ว เมื่อไร","สิ้นสุดแล้วเมื่อ 30 พ.ย. 2569 ยังไม่พบประกาศเฟส 3 ติดตามจากเว็บรัฐบาลหรือธนาคารกรุงไทย"],
+["thaiplus","ร้าน OTOP เข้า Thai พลัส ได้ไหม","เข้าร่วม ร้าน ร้านค้า สมัครร้าน ลงทะเบียน สมัคร","รอบที่ผ่านมาร้าน OTOP วิสาหกิจชุมชน และกองทุนหมู่บ้านเข้าร่วมได้ ร้านใหม่สมัครที่สาขากรุงไทย แต่เฟสเพิ่มเติมไม่รับร้านใหม่ ตอนนี้ให้เตรียมบัญชีกรุงไทยและแอปถุงเงินไว้"],
+["thaiplus","ร้านค้ารับเงิน Thai พลัส อย่างไร","รับเงิน ถุงเงิน เป๋าตัง แอป","ผู้ซื้อจ่ายผ่านเป๋าตัง ร้านรับผ่านแอปถุงเงินเข้าบัญชีธนาคารกรุงไทย"]];
+/* ========== จบส่วนที่แก้ไขได้ง่าย ========== */
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="otop-onestop-v1";let S={links:{},mans:[],chk:{}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={links:o.links||{},mans:Array.isArray(o.mans)?o.mans:[],chk:o.chk||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
+const okUrl=u=>/^https:\/\/[^\s"<>]+$/i.test(u||"");
+const link=id=>okUrl(S.links[id])?S.links[id]:okUrl(DRIVE[id])?DRIVE[id]:"";
+const name=id=>id==="drive"?"เตรียมโฟลเดอร์ไดรฟ์":F.find(f=>f[0]===id)[1];
+const FI='<svg viewBox="0 0 24 24"><path d="M2 5h7l2 3h11v12H2z" fill="#ffc233"/><path d="M2 10h20v10H2z" fill="#ffd978"/></svg>';
+let cur="home",all=false;
+
+/* วันที่ควรจำ */
+const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const TM=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+$("#due").innerHTML=DUE.map(d=>({d,n:Math.round((new Date(d[0],d[1]-1,d[2])-t0)/864e5)})).sort((a,b)=>(a.n<0)-(b.n<0)||a.n-b.n)
+ .map(({d,n})=>`<li class="${n<0?"past":""}"><b>${n<0?"ปิดแล้ว":n===0?"วันนี้":`<i>อีก</i>${n} วัน`}</b><div><a href="#${d[4]}">${d[3]}</a><br><small>${d[2]} ${TM[d[1]-1]} ${d[0]+543}</small></div></li>`).join("");
+
+/* รายการเอกสาร */
+for(const ul of $$(".chk")){const k=ul.dataset.k;
+ for(const li of ul.children){const id=k+"-"+li.dataset.c;li.innerHTML=`<label><input type="checkbox" id="c-${id}" ${S.chk[id]?"checked":""}><span>${li.innerHTML}</span></label>`}
+ const p=document.createElement("p");p.className="cnt";ul.before(p);
+ const up=()=>{const b=[...ul.querySelectorAll("input")];p.textContent=`เตรียมแล้ว ${b.filter(x=>x.checked).length} จาก ${b.length}`};up();
+ ul.addEventListener("change",e=>{S.chk[e.target.id.slice(2)]=e.target.checked;save();up()})}
+
+/* คู่มือและแถบไดรฟ์ */
+function bottom(){
+ const wide=all||["home","advice","drive"].includes(cur);
+ const mine=S.mans.map((m,i)=>({m:[m.s,m.n,"เพิ่มเอง",m.u],i}));
+ const L=[...mine,...M.map(m=>({m,i:-1}))].filter(x=>okUrl(x.m[3])&&(wide||x.m[0]===cur));
+ $("#manT").textContent=wide?"คู่มือที่เกี่ยวข้องทั้งหมด":"คู่มือที่เกี่ยวข้องกับ "+name(cur);
+ $("#manAll").hidden=["home","advice","drive"].includes(cur);$("#manAll").textContent=all?"ดูเฉพาะหน้านี้":"ดูคู่มือทั้งหมด";
+ $("#mans").innerHTML=L.map(({m,i})=>`<li><span><a href="${esc(m[3])}" target="_blank" rel="noopener">${esc(m[1])}</a><small>${wide&&F.some(f=>f[0]===m[0])?esc(name(m[0]))+" · ":""}${esc(m[2])}</small></span>${i>=0?`<button type="button" data-del="${i}">ลบ</button>`:""}</li>`).join("");
+ const f=F.find(x=>x[0]===cur);$("#dl").hidden=!f;
+ if(f){const u=link(cur);$("#dl .pad").innerHTML=`<p><b>โฟลเดอร์ ${esc(f[2])}</b><br><small>${u?"เปิดดูไฟล์ในไดรฟ์ของหน้านี้":"ยังไม่ได้ใส่ลิงก์ไดรฟ์ของหน้านี้"}</small></p>`+(u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">เปิดโฟลเดอร์</a>`:'<a class="btn ghost" href="#drive">ใส่ลิงก์</a>')}
+}
+$("#manAll").onclick=()=>{all=!all;bottom()};
+$("#mans").onclick=e=>{const b=e.target.closest("[data-del]");if(b){S.mans.splice(+b.dataset.del,1);save();bottom()}};
+
+/* เมนู */
+const menu=o=>{$("#app").classList.toggle("open",o);$("#menuBtn").setAttribute("aria-expanded",o)};
+function go(first){
+ const h=location.hash.slice(1);if(h&&!$(`[data-page="${CSS.escape(h)}"]`))return;
+ cur=h||"home";all=false;
+ $$("[data-page]").forEach(p=>p.hidden=p.dataset.page!==cur);
+ $$(".side nav a").forEach(a=>a.hash==="#"+cur?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ $("#barName").textContent=name(cur);menu(false);bottom();if(!first)scrollTo(0,0)}
+$("#menuBtn").onclick=e=>{e.stopPropagation();menu(!$("#app").classList.contains("open"))};
+$("#app").addEventListener("click",e=>{if($("#app").classList.contains("open")&&!e.target.closest(".side"))menu(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
+addEventListener("hashchange",()=>go());
+
+/* ถาม–ตอบ: เทียบคำสำคัญและความคล้ายของข้อความ */
+const norm=t=>t.toLowerCase().replace(/(^|[^่-๋หถลคดรซกปส])อ\.?\s?ย(\.|(?![ะ-ฺ่-๋]))/g,"$1fda").replace(/ม\.?ผ\.?ช\.?/g,"tcps").replace(/ช[้็]?อป?ปี้|ช้อปปี/g,"shopee").replace(/ไทยช่วยไทย|ไทย\s*พลัส|thai\s*พลัส|thai\s*plus|คนละครึ่ง/g,"thaiplus").replace(/โอ[ทต]็?อป/g,"otop").replace(/[^a-z0-9฀-๿]/g,"");
+const TOP={fda:["fda","อาหาร","สารบบ","gmp"],tcps:["tcps"],fund:["ทุน","กู้","สินเชื่อ","ดอกเบี้ย"],info:["otop","ฮาลาล"],shopee:["shopee","ขายออนไลน์"],thaiplus:["thaiplus","ถุงเงิน","เป๋าตัง"]};
+const grams=t=>{const s=new Set;for(let i=0;i<t.length-2;i++)s.add(t.slice(i,i+3));return s};
+const IDX=QA.map(r=>({s:r[0],q:r[1],a:r[3],k:r[2].split(" ").map(norm),g:grams(norm(r[1]))}));
+const DF={};IDX.forEach(e=>e.k.forEach(k=>(DF[k]=DF[k]||new Set).add(e.s)));
+let last="";
+function find(text){
+ const n=norm(text),g=grams(n);let tp=Object.keys(TOP).filter(s=>TOP[s].some(w=>n.includes(w)));
+ if(tp.length>1&&tp.includes("info"))tp=tp.filter(x=>x!=="info");
+ const named=tp.length>0;if(!named&&last)tp=[last];
+ const R=IDX.map(e=>{let hit=0,spec=false;for(const k of e.k)if(k&&n.includes(k)){hit+=1.5+Math.min(k.length,12)/8;if(DF[k].size<2)spec=true}
+  let c=0;for(const x of g)if(e.g.has(x))c++;const dice=2*c/(g.size+e.g.size||1);
+  const t=tp.includes(e.s);return{e,spec,core:hit+dice*6,sc:hit+dice*6+(t?(named?3:4):named?-3:spec?4:0)}}).sort((a,b)=>b.sc-a.sc);
+ const best=R[0],ok=best.core>=1.6||(named&&best.core>=.7);
+ const vague=ok&&!named&&!last&&!best.spec&&R[1].core>=1.5;
+ if(vague)return{ok:false,vague,best:best.e,more:R.filter((r,i)=>R.findIndex(x=>x.e.s===r.e.s)===i&&r.core>=1).slice(0,4).map(r=>r.e)};
+ return{ok,best:best.e,more:R.slice(ok?1:0,ok?4:3).map(r=>r.e),named}}
+const put=(c,h)=>{const d=document.createElement("div");d.className=c;d.innerHTML=h;$("#chat").append(d);return d};
+const chips=L=>$("#chips").innerHTML=L.map(e=>`<button type="button">${esc(e.q)}</button>`).join("");
+function ask(t){t=t.trim();if(!t)return;put("q",esc(t));const r=find(t);
+ if(r.ok){last=r.best.s;put("a",`<p>${esc(r.best.a)}</p><p><a href="#${r.best.s}">ดูรายละเอียดในหน้า ${esc(name(r.best.s))}</a></p>`)}
+ else if(r.vague)put("a","<p>หมายถึงเรื่องไหนครับ เลือกคำถามที่ใกล้เคียงด้านล่าง หรือพิมพ์ชื่อเรื่องเพิ่ม เช่น อย. หรือ มผช.</p>");
+ else put("a",`<p>ยังไม่มีคำตอบเรื่องนี้ในแอป ลองระบุชื่อเรื่อง เช่น อย. มผช. แหล่งทุน หรือ Shopee หากเร่งด่วนโทรศูนย์บริการประชาชน 1111</p>`);
+ chips(r.more);$("#askForm").scrollIntoView({block:"nearest"})}
+$("#askForm").onsubmit=e=>{e.preventDefault();ask($("#askIn").value);$("#askIn").value="";$("#askIn").focus()};
+$("#chips").onclick=e=>{const b=e.target.closest("button");if(b)ask(b.textContent)};
+put("a","<p>สวัสดีครับ อยากรู้เรื่องไหน พิมพ์ถามหรือกดคำถามด้านล่างได้เลย</p>");
+chips([1,15,16,9,21,29].map(i=>IDX[i]));
+
+/* คิดราคา Shopee */
+const bt=x=>x.toLocaleString("th-TH",{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){const p=+$("#cP").value||0,c=+$("#cC").value||0,r=+$("#cR").value||0,fee=p*(r+3.21)/100+(p?1.07:0),n=p-fee-c;
+ $("#cOut").textContent=(n<0?"ขาดทุน ":"เหลือ ")+bt(Math.abs(n))+" บาทต่อชิ้น";$("#cSub").textContent=`ถูกหัก ${bt(fee)} บาท ได้รับเข้าร้าน ${bt(p-fee)} บาท`}
+["#cP","#cC","#cR"].forEach(s=>$(s).addEventListener("input",calc));calc();
+
+/* เตรียมไดรฟ์ */
+const say=t=>$("#msg").textContent=t;
+function folds(){$("#folds").innerHTML=F.map(f=>`<div class="fold"><div><h3>${FI}${esc(f[2])}</h3><p class="sm">ควรมี: ${esc(f[3])}</p></div><div class="in"><input id="u-${f[0]}" type="url" aria-label="ลิงก์โฟลเดอร์ ${esc(f[2])}" placeholder="วางลิงก์แชร์จากไดรฟ์" value="${esc(link(f[0]))}"><button type="button" data-s="${f[0]}">บันทึก</button></div></div>`).join("")}
+$("#folds").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;const id=b.dataset.s,v=$("#u-"+id).value.trim();
+ if(v&&!okUrl(v)){b.textContent="ต้องขึ้นต้น https://";setTimeout(()=>b.textContent="บันทึก",2200);return}
+ if(v)S.links[id]=v;else delete S.links[id];const k=save();b.textContent=k?"บันทึกแล้ว":"ใช้ได้ชั่วคราว";setTimeout(()=>b.textContent="บันทึก",1800);bottom()};
+const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);say(m)}catch(e){$("#impT").value=t;say("คัดลอกอัตโนมัติไม่ได้ ข้อความอยู่ในช่องด้านล่างแล้ว")}};
+$("#cpNames").onclick=()=>copy(F.map(f=>f[2]).join("\n"),"คัดลอกชื่อโฟลเดอร์แล้ว");
+$("#cpSet").onclick=()=>copy(JSON.stringify({links:Object.fromEntries(F.map(f=>[f[0],link(f[0])])),mans:S.mans}),"คัดลอกค่าที่ตั้งไว้แล้ว");
+$("#impB").onclick=()=>{try{const o=JSON.parse($("#impT").value);for(const f of F)if(okUrl(o.links?.[f[0]]))S.links[f[0]]=o.links[f[0]];
+ if(Array.isArray(o.mans))for(const m of o.mans)if(m&&okUrl(m.u)&&!S.mans.some(x=>x.u===m.u))S.mans.push({s:String(m.s),n:String(m.n),u:m.u});
+ save();folds();bottom();$("#impT").value="";say("นำค่าเข้าเรียบร้อย");$("#msg").scrollIntoView({block:"center"})}catch(e){say("ข้อความที่วางไม่ถูกต้อง ให้คัดลอกใหม่ทั้งก้อน");$("#msg").scrollIntoView({block:"center"})}};
+$("#mS").innerHTML=F.filter(f=>!["home","advice","manual"].includes(f[0])).map(f=>`<option value="${f[0]}">${esc(f[1])}</option>`).join("");
+$("#manForm").onsubmit=e=>{e.preventDefault();const u=$("#mU").value.trim(),n=$("#mN").value.trim();if(!n||!okUrl(u)){say("ลิงก์ต้องขึ้นต้นด้วย https://");$("#msg").scrollIntoView({block:"center"});return}
+ S.mans.unshift({s:$("#mS").value,n,u});save();e.target.reset();bottom();$("#manuals").scrollIntoView({block:"start"})};
+folds();go(true);
+}
+</script>
+</body>
+</html>
