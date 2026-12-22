@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>พุ่งเป้า OTOP ONE Stop Service</title>
-<meta name="claude:search" content="แอปศูนย์รวมข้อมูลสำหรับผู้ผลิตสินค้า OTOP ภาษาไทย มีแถบเมนูด้านซ้าย: หน้าหลัก อย. มผช. แหล่งทุน ข้อมูลอื่นๆ คำแนะนำถามตอบ Shopee และ Thai พลัส พร้อมรายการเอกสารให้ติ๊ก คู่มือด้านล่าง และหน้าเตรียมโฟลเดอร์ Google Drive โทนสีแดงครั่งกับเหลืองดาวเรือง ลายผ้าขาวม้า OTOP one stop service portal, knowledge hub.">
+<meta name="claude:search" content="แอปศูนย์รวมข้อมูลสำหรับผู้ผลิตสินค้า OTOP ภาษาไทย มีแถบเมนูด้านซ้าย: หน้าหลัก อย. มผช. แหล่งทุน ข้อมูลอื่นๆ คำแนะนำถามตอบ Shopee และ Thai พลัส พร้อมรายการเอกสารให้ติ๊กและดาวน์โหลดแบบช่วยเตรียมเป็นไฟล์ Word หรือ .zip ทั้งชุด คู่มือด้านล่าง และหน้าเตรียมโฟลเดอร์ Google Drive โทนสีแดงครั่งกับเหลืองดาวเรือง ลายผ้าขาวม้า OTOP one stop service portal, knowledge hub.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=K2D:wght@600;800&family=Sarabun:wght@400;600;700&display=swap">
 <style>
@@ -31,7 +31,7 @@ small,.sm{font-size:15px;color:var(--mut)}
 .side{background:var(--deep);color:#fff;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;display:flex;flex-direction:column;z-index:20}
 .brand{padding:20px 18px 18px;font:800 20px/1.35 K2D,Tahoma,sans-serif;color:#fff;text-decoration:none;
  background:repeating-linear-gradient(90deg,#ffffff2e 0 5px,transparent 5px 12px,#ffc23366 12px 15px,transparent 15px 34px),repeating-linear-gradient(0deg,#ffffff24 0 5px,transparent 5px 12px,#ffc2334d 12px 15px,transparent 15px 34px),var(--lac)}
-.brand span{display:block;background:var(--deep);padding:8px 12px;border-radius:6px}
+.brand span{display:block;background:var(--deep);padding:8px 12px;border-radius:6px}.brand small{display:block;font:600 14px/1.4 Sarabun,sans-serif;color:#ffd978;margin-top:4px}
 .side nav{padding:14px 10px;display:grid;gap:3px}
 .side nav a{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 12px;border-radius:8px;color:#fff;text-decoration:none;line-height:1.35}
 .side nav a:hover{background:#ffffff1f}.side nav a[aria-current]{background:#fff;color:#8a0d38;font-weight:700}
@@ -52,7 +52,7 @@ small,.sm{font-size:15px;color:var(--mut)}
 <header class="bar"><button id="menuBtn" type="button" aria-expanded="false" aria-controls="side">เมนู</button><span id="barName">หน้าหลัก</span></header>
 
 <aside class="side" id="side">
- <a class="brand" href="#home"><span>พุ่งเป้า OTOP<br>ONE Stop Service</span></a>
+ <a class="brand" href="#home"><span>พุ่งเป้า OTOP<br>ONE Stop Service<small>เวอร์ชัน 2.0</small></span></a>
  <nav aria-label="เมนูหลัก">
   <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg>หน้าหลัก</a>
   <a href="#fda"><svg viewBox="0 0 24 24"><path d="M8 3h8M9 3v4l-2 3v10h10V10l-2-3V3M7 13h10v4H7"/></svg>อย.</a>
@@ -103,7 +103,7 @@ small,.sm{font-size:15px;color:var(--mut)}
   <div class="t">
    <h1>พุ่งเป้า OTOP ONE&nbsp;Stop Service</h1>
    <p>มาตรฐาน ทุน และช่องทางขาย สำหรับผู้ผลิตสินค้าชุมชน รวมไว้ที่เดียว</p>
-   <div class="row"><a class="btn" href="#advice">ถามคำถาม</a><a class="btn g2" href="#info">เริ่มจากลงทะเบียน OTOP</a></div>
+   <div class="row"><a class="btn" href="#advice">ถามคำถาม</a><a class="btn g2" href="#info">เริ่มจากลงทะเบียน OTOP</a><a class="btn g2" href="#drive">ดาวน์โหลดแบบฟอร์ม</a></div>
   </div>
   <svg viewBox="0 0 600 420" role="img" aria-label="ภาพเป้าลายทอมีลูกธนูปักกลาง ด้านหน้ามีโอ่งดินเผา กระติบไม้ไผ่ ผ้าทอ และขวดน้ำสมุนไพร">
    <defs>
@@ -159,9 +159,12 @@ small,.sm{font-size:15px;color:var(--mut)}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;display:grid;place-items:center;background:var(--mari);color:#3b0717;font:800 19px/1 K2D,Tahoma,sans-serif;border-radius:6px}
 .steps li:not(:last-child)::after{content:"";position:absolute;left:17px;top:42px;bottom:6px;width:2px;background:var(--line)}
 .steps p{margin:2px 0 0}
-.chk{list-style:none;margin:0 0 14px;padding:0}.chk label{display:flex;gap:12px;padding:9px 0;min-height:44px;cursor:pointer;border-top:1px solid var(--line)}
+.chk{list-style:none;margin:0 0 14px;padding:0}.chk li{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line)}.chk label{flex:1;display:flex;gap:12px;padding:9px 0;min-height:44px;cursor:pointer}.chk small{display:inline-block;width:100%;font-size:14px;color:var(--mut);line-height:1.45}
+.dlb{flex:none;min-height:42px;padding:6px 10px;gap:4px;background:var(--soft);color:var(--lact);font-size:15px;box-shadow:inset 0 0 0 1.5px var(--line)}
+button svg,.btn svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:0 0 8px}.zipb{min-height:42px;padding:6px 14px;font-size:15px}
 .chk input{width:22px;height:22px;min-height:0;flex:none;margin:3px 0 0;accent-color:#9c1040}.chk input:checked+span{color:var(--mut);text-decoration:line-through}
-.cnt{font-weight:700;color:var(--lact)}
+.cnt{font-weight:700;color:var(--lact);margin:0}
 table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}th,td{text-align:start;padding:12px 14px 12px 0;border-top:1.5px solid var(--line);vertical-align:top}th{font-weight:700;color:var(--lact);border-top:0}
 .num{white-space:nowrap;font-weight:700}
 .note{background:var(--mari);color:#3b0717;padding:16px 18px;border-radius:8px;margin:0 0 28px;max-width:none}.note a{color:#3b0717}.note b{font-weight:700}
@@ -274,7 +277,7 @@ table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}th,td{t
      <li><h3>อำเภอและจังหวัดพิจารณา</h3><p>รวมทั้งกระบวนการประมาณ 75 วัน</p></li>
     </ol>
     <h3 style="margin-bottom:8px">เอกสาร</h3>
-    <ul class="chk" data-k="info"><li data-c="id">สำเนาบัตรประชาชนและทะเบียนบ้าน</li><li data-c="name">ใบเปลี่ยนชื่อ (ถ้ามี)</li><li data-c="poa">หนังสือมอบอำนาจและรายงานประชุม (กรณีกลุ่ม)</li><li data-c="pic">ภาพถ่ายสินค้าทุกรายการ ขนาด 4×6 นิ้วหรือไฟล์ดิจิทัล</li><li data-c="lic">ใบอนุญาตผลิต (กรณีมีกฎหมายกำหนด)</li><li data-c="std">หนังสือรับรองมาตรฐาน (ถ้ามี)</li></ul>
+    <ul class="chk" data-k="info"><li data-c="forms">แบบลงทะเบียน OTOP 01 และ OTOP 02</li><li data-c="id">สำเนาบัตรประชาชนและทะเบียนบ้าน</li><li data-c="name">ใบเปลี่ยนชื่อ (ถ้ามี)</li><li data-c="poa">หนังสือมอบอำนาจและรายงานประชุม (กรณีกลุ่ม)</li><li data-c="pic">ภาพถ่ายสินค้าทุกรายการ ขนาด 4×6 นิ้วหรือไฟล์ดิจิทัล</li><li data-c="lic">ใบอนุญาตผลิต (กรณีมีกฎหมายกำหนด)</li><li data-c="std">หนังสือรับรองมาตรฐาน (ถ้ามี)</li></ul>
    </div>
    <div><h2>มาตรฐานอื่นที่ควรรู้จัก</h2>
     <table class="stack"><tbody>
@@ -344,7 +347,7 @@ table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}th,td{t
 <section data-page="thaiplus" hidden>
  <div class="head"><div class="pad"><h1>Thai พลัส (ไทยช่วยไทย พลัส 60/40)</h1><p>โครงการร่วมจ่ายที่รัฐช่วยสูงสุด 60% ผู้ซื้อใช้แอปเป๋าตัง ร้านค้ารับเงินผ่านแอปถุงเงิน</p></div></div>
  <div class="pad">
-  <p class="note"><b>โครงการสิ้นสุดแล้วเมื่อ 30 พ.ย. 2569 เวลา 23.00 น.</b> ข่าวต้นเดือน ธ.ค. 2569 ยังไม่พบการประกาศเฟส 3 ตอนนี้จึงเป็นช่วงเตรียมร้านให้พร้อมสำหรับรอบถัดไป หากมี</p>
+  <p class="note"><b>โครงการสิ้นสุดแล้วเมื่อ 30 พ.ย. 2569 เวลา 23.00 น.</b> ถึง 22 ธ.ค. 2569 ยังไม่พบการประกาศเฟส 3 ตอนนี้จึงเป็นช่วงเตรียมร้านให้พร้อมสำหรับรอบถัดไป หากมี</p>
   <div class="figs"><div><b>เฟสแรก</b><span>1 มิ.ย.–30 ก.ย. 2569 รับสมัครร้านใหม่ถึง 31 ก.ค. ที่สาขากรุงไทย</span></div><div><b>เฟสเพิ่มเติม</b><span>1 ต.ค.–30 พ.ย. 2569 ไม่เปิดรับร้านค้ารายใหม่</span></div><div><b>1.02 ล้านร้าน</b><span>ร้านค้าที่ครอบคลุมในเฟสเพิ่มเติม</span></div></div>
   <div class="two">
    <div><h2>ร้านแบบไหนเข้าร่วมได้ในรอบที่ผ่านมา</h2>
@@ -366,11 +369,18 @@ table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}th,td{t
 @container(min-width:820px){.fold{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
 .form3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end;margin-bottom:12px}.form3 label{font-size:15px;color:var(--mut)}
 .msg{min-height:1.65em;color:var(--lact);font-weight:600}
+.allb{background:var(--soft);border-radius:10px;padding:20px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-bottom:34px;max-width:1120px}.allb p{margin:0}.allb h2{margin-bottom:6px}.big{background:var(--mari);color:#3b0717;font-size:17px;padding:12px 22px}
+.docs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:28px}.docs li{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:6px 0}.docs small{display:block;color:var(--mut);font-size:14px}
+.fold .zipb{flex:none}
 </style>
 <!-- เตรียมไดรฟ์ -->
 <section data-page="drive" hidden>
  <div class="head"><div class="pad"><h1>เตรียมโฟลเดอร์ไดรฟ์</h1><p>สร้างโฟลเดอร์ตามชื่อด้านล่างใน Google Drive วางไฟล์ แล้วนำลิงก์แชร์มาใส่ ปุ่มเปิดโฟลเดอร์จะขึ้นในหน้านั้นทันที</p></div></div>
  <div class="pad">
+  <div class="allb"><div><h2>ดาวน์โหลดเอกสารทั้งหมด</h2><p>แบบช่วยเตรียม 20 แบบเป็นไฟล์ Word จัดแยกตามชื่อโฟลเดอร์ด้านล่าง พร้อมเช็กลิสต์ของแต่ละหน้า แตกไฟล์ .zip แล้วลากแต่ละโฟลเดอร์ขึ้นไดรฟ์ได้เลย</p></div><button type="button" class="big" data-all="1"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>ดาวน์โหลดทั้งหมด (.zip)</button></div>
+  <h2>แบบช่วยเตรียมรายฉบับ</h2>
+  <ul class="docs" id="docs"></ul>
+  <h2 class="gap">โฟลเดอร์สำหรับไดรฟ์</h2>
   <div class="row" style="margin-bottom:10px"><button type="button" id="cpNames">คัดลอกชื่อโฟลเดอร์ทั้งหมด</button><button type="button" class="ghost" id="cpSet">คัดลอกค่าที่ตั้งไว้</button></div>
   <p class="msg" id="msg" role="status"></p>
   <div id="folds"></div>
@@ -389,16 +399,19 @@ table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}th,td{t
 .mans li{border-top:1px solid #ffffff40;padding:12px 0;display:flex;gap:12px;align-items:start;justify-content:space-between}.mans a{font-weight:600}.mans small{display:block;color:#f3cbd7}
 .mans button{background:#ffffff24;font-size:15px;padding:6px 12px;flex:none}
 .man .top{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;margin-bottom:12px}.man .top h2{margin:0}.man .top button{background:#ffffff24}
-.foot{font-size:15px;color:#f3cbd7;margin:22px 0 0}
+.foot{font-size:15px;color:#f3cbd7;margin:22px 0 0}.chg{margin-top:12px;font-size:15px;color:#f3cbd7}.chg summary{cursor:pointer;font-weight:700;color:#ffd978;min-height:32px}.chg ul{margin:6px 0 0;padding-left:20px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;z-index:40;width:max-content;max-width:min(92vw,520px);box-shadow:0 6px 24px #0005;font-weight:600}
 </style>
 <div class="dl" id="dl"><div class="pad"></div></div>
 <section class="man" id="manuals"><div class="pad">
  <div class="top"><h2 id="manT">คู่มือที่เกี่ยวข้อง</h2><button type="button" id="manAll">ดูคู่มือทั้งหมด</button></div>
  <ul class="mans" id="mans"></ul>
- <p class="foot">รวบรวมข้อมูลเมื่อ 15 ธ.ค. 2569 เพื่อช่วยเตรียมตัว แอปนี้ไม่ใช่เว็บไซต์ของหน่วยงานที่กล่าวถึง ค่าธรรมเนียม อัตราดอกเบี้ย และกำหนดเวลาเปลี่ยนได้ โปรดยืนยันกับหน่วยงานก่อนยื่น</p>
+ <p class="foot">ปรับปรุงข้อมูลล่าสุด 22 ธ.ค. 2569 เพื่อช่วยเตรียมตัว แอปนี้ไม่ใช่เว็บไซต์ของหน่วยงานที่กล่าวถึง ค่าธรรมเนียม อัตราดอกเบี้ย และกำหนดเวลาเปลี่ยนได้ โปรดยืนยันกับหน่วยงานก่อนยื่น แบบที่ดาวน์โหลดเป็นแบบช่วยเตรียมข้อมูล ไม่ใช่แบบฟอร์มทางการ</p>
+ <details class="chg"><summary>เวอร์ชัน 2.0 · 22 ธ.ค. 2569</summary><ul><li>2.0 (22 ธ.ค. 2569) ดาวน์โหลดแบบช่วยเตรียมเป็นไฟล์ Word ได้ทุกรายการในเช็กลิสต์ ดาวน์โหลดทั้งชุดของแต่ละหน้าเป็น .zip และดาวน์โหลดทั้งหมดแยกตามโฟลเดอร์ไดรฟ์</li><li>1.0 (15 ธ.ค. 2569) เปิดใช้งาน 8 หัวข้อ ถาม–ตอบ คู่มือ และหน้าเตรียมโฟลเดอร์ไดรฟ์</li></ul></details>
 </div></section>
 </main>
 </div>
+<div id="toast" role="status" hidden></div>
 
 <script>
 {
@@ -476,7 +489,40 @@ const QA=[
 ["shopee","ขอลดค่าธรรมเนียม Shopee อย่างไร","ลดค่าธรรมเนียม ลดgp ลดค่าgp สิทธิลด ทะเบียนพาณิชย์อิเล็กทรอนิกส์","ร้านต้องเปิดก่อน 30 ก.ย. 2569 ยอดขายไม่เกิน 1.8 ล้านบาทต่อปี (บุคคล) หรือ 3.5 ล้านบาท (นิติบุคคล) และมีทะเบียนพาณิชย์อิเล็กทรอนิกส์ ลงทะเบียนผ่านการแจ้งเตือนในแอปหรือ Seller Centre"],
 ["thaiplus","Thai พลัส ยังเปิดอยู่ไหม","เปิดอยู่ ยังเปิด หมดเขต สิ้นสุด เฟส3 เฟสสาม ปิดแล้ว เมื่อไร","สิ้นสุดแล้วเมื่อ 30 พ.ย. 2569 ยังไม่พบประกาศเฟส 3 ติดตามจากเว็บรัฐบาลหรือธนาคารกรุงไทย"],
 ["thaiplus","ร้าน OTOP เข้า Thai พลัส ได้ไหม","เข้าร่วม ร้าน ร้านค้า สมัครร้าน ลงทะเบียน สมัคร","รอบที่ผ่านมาร้าน OTOP วิสาหกิจชุมชน และกองทุนหมู่บ้านเข้าร่วมได้ ร้านใหม่สมัครที่สาขากรุงไทย แต่เฟสเพิ่มเติมไม่รับร้านใหม่ ตอนนี้ให้เตรียมบัญชีกรุงไทยและแอปถุงเงินไว้"],
+["drive","ดาวน์โหลดแบบฟอร์มได้ที่ไหน","ดาวน์โหลด โหลด แบบฟอร์ม ฟอร์ม ไฟล์ word เวิร์ด docx zip","ทุกรายการในเช็กลิสต์มีปุ่ม .docx สำหรับดาวน์โหลดแบบช่วยเตรียมเป็นไฟล์ Word ปุ่ม “ดาวน์โหลดทั้งชุด” ให้ไฟล์ .zip ของหน้านั้น และหน้าเตรียมโฟลเดอร์ไดรฟ์มีปุ่มดาวน์โหลดทั้งหมดแยกตามโฟลเดอร์ แบบเหล่านี้ช่วยเตรียมข้อมูล ไม่ใช่แบบฟอร์มทางการ"],
 ["thaiplus","ร้านค้ารับเงิน Thai พลัส อย่างไร","รับเงิน ถุงเงิน เป๋าตัง แอป","ผู้ซื้อจ่ายผ่านเป๋าตัง ร้านรับผ่านแอปถุงเงินเข้าบัญชีธนาคารกรุงไทย"]];
+/* 6) เวอร์ชันและแบบช่วยเตรียม (.docx) ที่ดาวน์โหลดได้
+   ชนิดบล็อก: p ย่อหน้า, h หัวข้อ, f ช่องกรอก, c ช่องติ๊ก, n ข้อ 1 2 3, l เส้นเขียนว่าง,
+   t [หัวตาราง, จำนวนแถว หรือ ชื่อแถว], b กรอบวาด (ซม.), s ช่องลงชื่อ, r ชิดขวา, x หมายเหตุ, g ป้ายราคา */
+const VER="2.0",VDATE="22 ธ.ค. 2569";
+const D={
+person:{t:"ข้อมูลผู้ยื่นคำขอและการรับรองสำเนา",b:[["p","กรอกให้ตรงกับบัตรประชาชนและทะเบียนบ้าน แล้วแนบสำเนาเอกสารตามรายการด้านล่าง"],["f",["ชื่อ–นามสกุล","เลขประจำตัวประชาชน","วันหมดอายุบัตร","ที่อยู่ตามทะเบียนบ้าน","ที่อยู่ปัจจุบัน (ถ้าต่างจากทะเบียนบ้าน)","โทรศัพท์","อีเมล (ถ้ามี)"]],["h","สำเนาที่ต้องแนบ"],["c",["สำเนาบัตรประชาชน","สำเนาทะเบียนบ้าน","ใบเปลี่ยนชื่อหรือนามสกุล (ถ้ามี)"]],["h","วิธีรับรองสำเนาถูกต้อง"],["n",["ถ่ายสำเนาให้ชัด ไม่ตัดขอบ","เขียน “สำเนาถูกต้อง” แล้วลงชื่อด้วยปากกาทุกแผ่น","เขียนกำกับว่าใช้เพื่ออะไรและวันที่ เช่น “ใช้ยื่นขออนุญาตผลิตอาหารเท่านั้น” เพื่อกันการนำไปใช้ผิดวัตถุประสงค์"]]]},
+group:{t:"ข้อมูลกลุ่มผู้ผลิตและทะเบียนกิจการ",b:[["p","รวมเลขทะเบียนทั้งหมดของกลุ่มไว้ในแผ่นเดียว ใช้ได้ทั้งการขอ อย. มผช. ขอทุน และสมัครโครงการรัฐ"],["f",["ชื่อกลุ่ม / ชื่อกิจการ","ประเภท (บุคคล / กลุ่ม / วิสาหกิจชุมชน / นิติบุคคล)","เลขทะเบียนวิสาหกิจชุมชน","เลขทะเบียนพาณิชย์","เลขทะเบียนนิติบุคคล (ถ้ามี)","เลขทะเบียนผู้ผลิต ผู้ประกอบการ OTOP","ที่ตั้งสถานที่ผลิต","ประธานกลุ่ม / ผู้มีอำนาจลงนาม","โทรศัพท์"]],["h","รายชื่อสมาชิก"],["t",["ลำดับ","ชื่อ–นามสกุล","ตำแหน่งในกลุ่ม","โทรศัพท์"],12]]},
+consent:{t:"หนังสือยินยอมให้ใช้สถานที่",b:[["r","เขียนที่ ………………………………………"],["r","วันที่ ……… เดือน ………………… พ.ศ. ………"],["p","ข้าพเจ้า ……………………………………… เลขประจำตัวประชาชน ……………………………… อยู่บ้านเลขที่ ……… หมู่ที่ …… ตำบล ………………… อำเภอ ………………… จังหวัด ………………… เป็นเจ้าของ (ผู้มีกรรมสิทธิ์) อาคารหรือสถานที่ บ้านเลขที่ ……… หมู่ที่ …… ตำบล ………………… อำเภอ ………………… จังหวัด …………………"],["p","ยินยอมให้ ……………………………………… (ชื่อบุคคลหรือกลุ่ม) ใช้สถานที่ดังกล่าวเป็นสถานที่ผลิต ……………………………………… ตั้งแต่วันที่ ……………………… ถึงวันที่ ………………………"],["p","พร้อมนี้ได้แนบสำเนาบัตรประชาชนและสำเนาทะเบียนบ้านของเจ้าของสถานที่ซึ่งรับรองสำเนาถูกต้องแล้ว"],["s",["ผู้ให้ความยินยอม","ผู้ได้รับความยินยอม","พยาน","พยาน"]],["x","บางหน่วยงานมีแบบหนังสือยินยอมของตนเอง ให้สอบถามก่อนใช้แบบนี้"]]},
+plan:{t:"แบบร่างแผนที่ตั้งและแปลนสถานที่ผลิต",b:[["p","วาดด้วยมือได้ ให้เห็นทางเดินจากวัตถุดิบไปเป็นสินค้าโดยไม่ย้อนกลับ และพื้นที่ผลิตแยกจากที่อยู่อาศัย"],["h","1. แผนที่ตั้ง"],["b",7],["f",["จุดสังเกตใกล้เคียง"]],["h","2. แปลนภายในสถานที่ผลิต"],["b",10],["h","สิ่งที่ควรเห็นในแปลน"],["c",["บริเวณรับและเก็บวัตถุดิบ","บริเวณเตรียมและผลิต","บริเวณบรรจุ","บริเวณเก็บสินค้าสำเร็จรูป","อ่างล้างมือก่อนเข้าพื้นที่ผลิต","ห้องน้ำ ห้องส้วม ที่ประตูไม่เปิดเข้าพื้นที่ผลิตโดยตรง","ที่เก็บสารเคมีทำความสะอาด แยกจากอาหาร","ทิศเหนือ ขนาดห้อง และตำแหน่งประตูหน้าต่าง"]]]},
+mach:{t:"รายการเครื่องจักร แรงม้า และจำนวนคนงาน",b:[["p","ใช้ประกอบการขออนุญาตสถานที่ผลิตอาหาร ขนาดกิจการคิดจากแรงม้ารวมและจำนวนคนงาน"],["t",["ลำดับ","ชื่อเครื่องจักร / อุปกรณ์","จำนวน","กำลังต่อเครื่อง (แรงม้า หรือ กิโลวัตต์)","รวม (แรงม้า)"],10],["f",["แรงม้ารวมทั้งหมด","จำนวนคนงานรวม (คน)"]],["x","1 กิโลวัตต์ ประมาณ 1.34 แรงม้า ดูกำลังจากป้ายข้างเครื่อง ถ้าไม่แน่ใจให้ถาม สสจ."]]},
+recipe:{t:"สูตรส่วนประกอบและขั้นตอนการผลิต",b:[["f",["ชื่อสินค้า","ขนาดบรรจุ / น้ำหนักสุทธิ"]],["h","สูตรต่อการผลิต 1 ครั้ง"],["t",["ลำดับ","วัตถุดิบ","ปริมาณ (กรัม)","ร้อยละ"],12],["x","ร้อยละ = ปริมาณวัตถุดิบ ÷ น้ำหนักรวมทุกวัตถุดิบ × 100 เรียงจากมากไปน้อย ผลรวมต้องเท่ากับ 100"],["h","ขั้นตอนการผลิต"],["t",["ขั้นที่","สิ่งที่ทำ","อุณหภูมิ / เวลา","ข้อควรระวัง"],8]]},
+test:{t:"บันทึกการส่งตรวจน้ำใช้และผลิตภัณฑ์",b:[["p","เก็บผลตรวจทุกฉบับไว้ในแฟ้มเดียว รายการที่ต้องตรวจขึ้นกับประเภทอาหาร ให้ถาม สสจ. ก่อนส่ง"],["t",["วันที่","ตัวอย่าง (น้ำ / สินค้า)","ห้องปฏิบัติการ","รายการที่ตรวจ","ค่าใช้จ่าย","ผล"],8],["h","สิ่งที่ควรสอบถามก่อนส่งตรวจ"],["c",["ต้องตรวจรายการใดบ้างสำหรับสินค้านี้","ห้องปฏิบัติการที่หน่วยงานยอมรับ","ปริมาณตัวอย่างและวิธีเก็บ","ระยะเวลารอผล"]]]},
+label:{t:"แบบร่างฉลากอาหาร",b:[["p","กรอกข้อมูลก่อนส่งร้านพิมพ์ แล้วให้ สสจ. ตรวจร่างก่อนพิมพ์จริง"],["f",["ชื่ออาหาร (ภาษาไทย)","ชื่อทางการค้า (ถ้ามี)","เลขสารบบอาหาร 13 หลัก","ชื่อและที่ตั้งผู้ผลิต","ปริมาณสุทธิ (กรัม / มิลลิลิตร)","ส่วนประกอบสำคัญ (ร้อยละ)","วัตถุเจือปนอาหาร (ถ้ามี)","ข้อมูลสำหรับผู้แพ้อาหาร","วันผลิต / วันหมดอายุ หรือ ควรบริโภคก่อน","วิธีเก็บรักษา"]],["h","ร่างหน้าฉลาก"],["b",8],["x","ข้อความบังคับของอาหารแต่ละประเภทต่างกัน ตรวจกับประกาศกระทรวงสาธารณสุขเรื่องฉลากที่ใช้กับสินค้า"]]},
+mch1:{t:"ข้อมูลเตรียมกรอกคำขอ มผช. (มช.1)",b:[["p","รวบรวมข้อมูลก่อนกรอกแบบคำขอจริง แบบทางการรับได้ที่สำนักงานอุตสาหกรรมจังหวัด หรือกรอกในระบบ e-Certify ของ สมอ."],["f",["ชื่อผู้ยื่น (บุคคล / กลุ่ม / นิติบุคคล)","เลขประจำตัวประชาชน หรือเลขทะเบียน","ที่อยู่สำหรับติดต่อ","ที่ตั้งสถานที่ทำ","ชื่อผลิตภัณฑ์","เลขที่ มผช. ของสินค้า","ชนิด / แบบ / ขนาดที่ขอรับรอง","ใบอนุญาตที่เกี่ยวข้อง (เลข อย. ฯลฯ)","ผู้ประสานงานและโทรศัพท์"]],["h","ตรวจตัวเองก่อนยื่น"],["c",["อ่านประกาศ มผช. ของสินค้าครบทุกข้อ","สินค้ามีลักษณะทั่วไปตรงตามมาตรฐาน","ภาชนะบรรจุสะอาดและปิดสนิท","ฉลากมีข้อความครบตามที่มาตรฐานกำหนด","เตรียมสินค้าไว้ให้เจ้าหน้าที่เก็บตัวอย่าง"]]]},
+poa:{t:"หนังสือมอบอำนาจ",b:[["r","เขียนที่ ………………………………………"],["r","วันที่ ……… เดือน ………………… พ.ศ. ………"],["p","ข้าพเจ้า ……………………………………… เลขประจำตัวประชาชน ……………………………… อยู่บ้านเลขที่ ……… หมู่ที่ …… ตำบล ………………… อำเภอ ………………… จังหวัด ………………… ในนามของ ……………………………………… (ชื่อกลุ่มหรือกิจการ ถ้ามี)"],["p","ขอมอบอำนาจให้ ……………………………………… เลขประจำตัวประชาชน ……………………………… อยู่บ้านเลขที่ ……… หมู่ที่ …… ตำบล ………………… อำเภอ ………………… จังหวัด …………………"],["p","เป็นผู้ดำเนินการแทนข้าพเจ้าในเรื่อง ……………………………………………………… ต่อ ……………………………………… (หน่วยงาน) รวมถึงลงนามในเอกสารและรับเอกสารที่เกี่ยวข้องกับเรื่องนี้"],["p","การใดที่ผู้รับมอบอำนาจได้ทำไปภายในขอบเขตนี้ ให้มีผลผูกพันข้าพเจ้าเสมือนข้าพเจ้าทำเอง"],["s",["ผู้มอบอำนาจ","ผู้รับมอบอำนาจ","พยาน","พยาน"]],["x","แนบสำเนาบัตรประชาชนของผู้มอบและผู้รับมอบ ติดอากรแสตมป์ตามที่หน่วยงานกำหนด ถ้าหน่วยงานมีแบบหนังสือมอบอำนาจของตนเอง ให้ใช้แบบของหน่วยงาน"]]},
+lic:{t:"ทะเบียนใบอนุญาตและใบรับรองมาตรฐาน",b:[["p","รวมใบอนุญาตและใบรับรองที่มีพร้อมวันหมดอายุ เพื่อไม่ให้ขาดต่ออายุ"],["t",["ประเภท","เลขที่","สินค้า","วันที่ได้รับ","วันหมดอายุ","หน่วยงานที่ออก"],10],["x","ประเภท เช่น อย. มผช. ฮาลาล จดแจ้งเครื่องสำอาง"]]},
+photo:{t:"แนวทางและบันทึกการถ่ายภาพสินค้า",b:[["h","ภาพที่ควรมีของสินค้าแต่ละรายการ"],["n",["ด้านหน้า เห็นฉลากชัด","ด้านข้างหรือด้านหลัง เห็นข้อมูลบนฉลาก","ภาพใช้งานจริง หรือภาพเทียบขนาดกับมือ"]],["h","เคล็ดลับ"],["c",["ถ่ายใกล้หน้าต่างตอนกลางวัน ไม่ใช้แฟลช","ใช้พื้นหลังเรียบ สีขาวหรือสีอ่อน","เช็ดเลนส์ก่อนถ่าย ถือกล้องให้นิ่ง","ภาพสำหรับลงทะเบียน OTOP ใช้ขนาด 4×6 นิ้ว หรือไฟล์ดิจิทัล"]],["h","บันทึกภาพที่ถ่ายแล้ว"],["t",["สินค้า","ด้านหน้า","ด้านข้าง / หลัง","ใช้งานจริง","ชื่อไฟล์"],10]]},
+fundplan:{t:"แผนการใช้เงินและแผนชำระคืน",b:[["f",["ชื่อผู้ขอ / กลุ่ม","แหล่งทุนที่จะยื่น","วงเงินที่ขอ (บาท)","ระยะเวลาชำระคืน"]],["h","1. จะใช้เงินทำอะไร"],["t",["ลำดับ","รายการ","จำนวน","ราคาต่อหน่วย","รวม (บาท)"],8],["h","2. เงินก้อนนี้ช่วยเพิ่มรายได้อย่างไร"],["f",["ยอดขายต่อเดือนตอนนี้ (บาท)","ยอดขายต่อเดือนที่คาดหลังลงทุน (บาท)","กำไรต่อเดือนที่คาด (บาท)","เหตุผล"]],["h","3. แผนชำระคืน"],["t",["งวดที่","เงินต้น","ดอกเบี้ย","รวมต่องวด","จ่ายจากรายได้ส่วนไหน"],8],["x","ค่างวดต่อเดือนไม่ควรเกินกำไรต่อเดือนที่ทำได้จริง"]]},
+ledger:{t:"บัญชีรายรับรายจ่าย",b:[["f",["ชื่อกลุ่ม / กิจการ","เดือน / ปี"]],["t",["วันที่","รายการ","รายรับ (บาท)","รายจ่าย (บาท)","คงเหลือ (บาท)","หมายเหตุ"],22],["f",["รวมรายรับ","รวมรายจ่าย","คงเหลือสิ้นเดือน"]],["s",["ผู้จดบันทึก","ผู้ตรวจสอบ"]]]},
+minutes:{t:"รายงานการประชุมกลุ่ม",b:[["f",["ชื่อกลุ่ม","ครั้งที่ / วันที่ประชุม","สถานที่","สมาชิกทั้งหมด (คน) / มาประชุม (คน)","เริ่มประชุมเวลา"]],["h","ระเบียบวาระที่ 1 เรื่องที่ประธานแจ้งให้ทราบ"],["l",3],["h","ระเบียบวาระที่ 2 เรื่องเพื่อพิจารณา"],["p","เรื่อง ……………………………………… เช่น ขอกู้เงินจาก ……………… วงเงิน ……………… บาท หรือ มอบหมายให้ ……………… ยื่นเรื่องแทนกลุ่ม"],["l",3],["p","มติที่ประชุม  เห็นชอบ …… เสียง  ไม่เห็นชอบ …… เสียง  งดออกเสียง …… เสียง"],["h","ระเบียบวาระที่ 3 เรื่องอื่นๆ"],["l",2],["p","ปิดประชุมเวลา …………… น."],["s",["ผู้จดรายงานการประชุม","ประธานกลุ่ม"]],["h","รายชื่อผู้เข้าประชุม"],["t",["ลำดับ","ชื่อ–นามสกุล","ตำแหน่ง","ลายมือชื่อ"],15]]},
+quote:{t:"ตารางเปรียบเทียบใบเสนอราคา",b:[["f",["สิ่งที่จะซื้อ","คุณสมบัติที่ต้องการ"]],["t",["หัวข้อ","ร้านที่ 1","ร้านที่ 2","ร้านที่ 3"],["ชื่อร้าน / โทรศัพท์","ราคารวมภาษี","ค่าขนส่ง / ติดตั้ง","ระยะรับประกัน","ระยะเวลาส่งของ","เลขที่ใบเสนอราคา / วันที่"]],["f",["เลือกร้าน","เหตุผล"]],["x","แนบใบเสนอราคาตัวจริงทุกใบที่ได้รับ"]]},
+otop:{t:"ข้อมูลเตรียมกรอกแบบลงทะเบียน OTOP 01–02",b:[["p","แบบ OTOP 01 เป็นข้อมูลผู้ผลิต แบบ OTOP 02 เป็นข้อมูลผลิตภัณฑ์ แบบจริงขอได้ที่สำนักงานพัฒนาชุมชนอำเภอ"],["h","ข้อมูลผู้ผลิต (OTOP 01)"],["f",["ชื่อผู้ผลิต / ชื่อกลุ่ม","ประเภท (ผู้ผลิตชุมชน / เจ้าของรายเดียว / SMEs)","ที่ตั้ง","จำนวนสมาชิก / คนงาน","ปีที่เริ่มผลิต","ผู้ประสานงานและโทรศัพท์"]],["h","ข้อมูลผลิตภัณฑ์ (OTOP 02)"],["t",["ลำดับ","ชื่อผลิตภัณฑ์","ประเภท","ราคาขาย","มาตรฐานที่มี"],6],["x","ประเภทผลิตภัณฑ์ OTOP: อาหาร เครื่องดื่ม ผ้าและเครื่องแต่งกาย ของใช้ ของตกแต่งและของที่ระลึก สมุนไพรที่ไม่ใช่อาหาร"]]},
+shop:{t:"ข้อมูลบัญชีร้านค้าออนไลน์และร้านค้าโครงการรัฐ",b:[["h","ร้านบน Shopee"],["f",["ชื่อร้าน","ชื่อผู้ใช้ (username)","เบอร์มือถือรับรหัส OTP","อีเมล","บัญชีธนาคาร (ธนาคาร / เลขที่ / ชื่อบัญชี)","ที่อยู่ให้ขนส่งมารับสินค้า","เลขทะเบียนพาณิชย์อิเล็กทรอนิกส์"]],["h","ร้านค้าโครงการรัฐ (แอปถุงเงิน)"],["f",["บัญชีธนาคารกรุงไทย (เลขที่ / ชื่อบัญชี)","ชื่อร้านที่ลงทะเบียน","ประเภทร้าน","ผู้รับรองกิจการในพื้นที่ (ถ้าต้องใช้)"]],["x","ห้ามจดรหัสผ่านหรือรหัส OTP ลงในแผ่นนี้ และอย่าบอกรหัสให้ผู้อื่น ทะเบียนพาณิชย์สอบถามกรมพัฒนาธุรกิจการค้า โทร 1570"]]},
+story:{t:"เรื่องเล่าสินค้าและข้อมูลลงขายออนไลน์",b:[["f",["ชื่อสินค้า","ราคาขาย (บาท)","ขนาด / น้ำหนัก / ปริมาณ","วัตถุดิบหลักและแหล่งที่มา","เลข อย. / มผช. (ถ้ามี)","อายุการเก็บรักษา","น้ำหนักรวมกล่องสำหรับคิดค่าส่ง"]],["h","เรื่องเล่า 3–4 บรรทัด ให้ตอบ"],["n",["ใครทำ ทำที่ไหน","ทำอย่างไร ต่างจากที่อื่นตรงไหน","เหมาะกับใคร ใช้อย่างไร"]],["l",5]]},
+price:{t:"ป้ายราคาสินค้า",b:[["p","พิมพ์ กรอก ตัดตามเส้น แล้ววางหน้าสินค้า"],["g",8]]}};
+/* 7) เช็กลิสต์แต่ละหน้าใช้แบบไหน: หน้า: {รายการ: แบบ} */
+const DMAP={fda:{id:"person",house:"consent",ce:"group",map:"plan",mach:"mach",recipe:"recipe",water:"test",label:"label"},
+tcps:{form:"mch1",id:"person",otop:"otop",ce:"group",corp:"group",poa:"poa",fda:"lic",pic:"photo"},
+fund:{plan:"fundplan",book:"ledger",reg:"group",std:"lic",minute:"minutes",quote:"quote"},
+info:{forms:"otop",id:"person",name:"person",poa:"poa",pic:"photo",lic:"lic",std:"lic"},
+shopee:{id:"person",tel:"shop",bank:"shop",ec:"shop",pic:"photo",story:"story"},
+thaiplus:{ktb:"shop",app:"shop",reg:"group",shop:"photo",cert:"shop",price:"price"}};
 /* ========== จบส่วนที่แก้ไขได้ง่าย ========== */
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -496,13 +542,99 @@ const TM=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.�
 $("#due").innerHTML=DUE.map(d=>({d,n:Math.round((new Date(d[0],d[1]-1,d[2])-t0)/864e5)})).sort((a,b)=>(a.n<0)-(b.n<0)||a.n-b.n)
  .map(({d,n})=>`<li class="${n<0?"past":""}"><b>${n<0?"ปิดแล้ว":n===0?"วันนี้":`<i>อีก</i>${n} วัน`}</b><div><a href="#${d[4]}">${d[3]}</a><br><small>${d[2]} ${TM[d[1]-1]} ${d[0]+543}</small></div></li>`).join("");
 
-/* รายการเอกสาร */
-for(const ul of $$(".chk")){const k=ul.dataset.k;
- for(const li of ul.children){const id=k+"-"+li.dataset.c;li.innerHTML=`<label><input type="checkbox" id="c-${id}" ${S.chk[id]?"checked":""}><span>${li.innerHTML}</span></label>`}
- const p=document.createElement("p");p.className="cnt";ul.before(p);
- const up=()=>{const b=[...ul.querySelectorAll("input")];p.textContent=`เตรียมแล้ว ${b.filter(x=>x.checked).length} จาก ${b.length}`};up();
- ul.addEventListener("change",e=>{S.chk[e.target.id.slice(2)]=e.target.checked;save();up()})}
+/* ---------- สร้างไฟล์ Word และ .zip ในเครื่อง (ไม่ต้องต่ออินเทอร์เน็ต) ---------- */
+const DI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+const X=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TW=9071;
+const R=(t,o={})=>`<w:r><w:rPr>${o.b?"<w:b/><w:bCs/>":""}${o.i?"<w:i/><w:iCs/>":""}${o.c?`<w:color w:val="${o.c}"/>`:""}${o.sz?`<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>`:""}</w:rPr><w:t xml:space="preserve">${X(t)}</w:t></w:r>`;
+const TAB="<w:r><w:tab/></w:r>";
+const P=(runs,o={})=>`<w:p><w:pPr>${o.keep?"<w:keepNext/>":""}${o.tab?`<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="${TW}"/></w:tabs>`:""}${o.sp!=null?`<w:spacing w:before="${o.sp}" w:after="${o.af??60}"/>`:""}${o.ind?`<w:ind w:left="${o.ind}" w:hanging="${o.ind}"/>`:""}${o.jc?`<w:jc w:val="${o.jc}"/>`:""}</w:pPr>${runs}</w:p>`;
+function TBL(head,rows,rowH=500,o={}){
+ const n=(head||rows[0]).length,nar=h=>/^(ลำดับ|ขั้นที่|งวดที่|วันที่|จำนวน)$/.test(h),fix=head?head.filter(nar).length:0,
+  rest=Math.floor((TW-fix*1050)/(n-fix)),w=(head||rows[0]).map(h=>head&&nar(h)?1050:rest);
+ const bd=o.nob?"":`<w:tblBorders>${["top","left","bottom","right","insideH","insideV"].map(b=>`<w:${b} w:val="${o.dash?"dashed":"single"}" w:sz="4" w:color="8A6A74"/>`).join("")}</w:tblBorders>`;
+ const cell=(t,i,hd)=>`<w:tc><w:tcPr><w:tcW w:w="${w[i]}" w:type="dxa"/>${hd?'<w:shd w:val="clear" w:color="auto" w:fill="F6DCE5"/>':""}</w:tcPr>${(Array.isArray(t)?t:[t]).map(x=>P(R(x,{b:hd,sz:hd?28:o.sz}),{jc:o.jc})).join("")}</w:tc>`;
+ const tr=(cs,hd,h)=>`<w:tr><w:trPr><w:cantSplit/>${hd?"<w:tblHeader/>":""}<w:trHeight w:val="${h}"/></w:trPr>${cs.map((c,i)=>cell(c,i,hd)).join("")}</w:tr>`;
+ return `<w:tbl><w:tblPr><w:tblW w:w="${TW}" w:type="dxa"/>${bd}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="90" w:type="dxa"/><w:right w:w="90" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${w.map(x=>`<w:gridCol w:w="${x}"/>`).join("")}</w:tblGrid>${head?tr(head,1,420):""}${rows.map(r=>tr(r,0,rowH)).join("")}</w:tbl>`+P("",{sp:0,af:0});
+}
+function body(b){return b.map(([k,v,v2])=>{
+ if(k==="p")return P(R(v),{sp:60});
+ if(k==="h")return P(R(v,{b:1,sz:36}),{sp:240,keep:1});
+ if(k==="f")return v.map(t=>P(R(t+"  ")+TAB,{tab:1,sp:100})).join("");
+ if(k==="c")return v.map(t=>P(R("☐  "+t),{ind:420})).join("");
+ if(k==="n")return v.map((t,i)=>P(R(i+1+".  "+t),{ind:420})).join("");
+ if(k==="l")return Array.from({length:v},()=>P(TAB,{tab:1,sp:160})).join("");
+ if(k==="t"){const rows=Array.isArray(v2)?v2.map(x=>[x,...v.slice(1).map(()=>"")]):Array.from({length:v2},(_,i)=>v.map((h,j)=>j===0&&/^(ลำดับ|ขั้นที่|งวดที่)$/.test(h)?String(i+1):""));return TBL(v,rows)}
+ if(k==="T")return TBL(v,v2,440,{sz:28});
+ if(k==="b")return TBL(null,[[""]],Math.round(v*567));
+ if(k==="s")return v.map(t=>P(R("ลงชื่อ ………………………………………… "+t),{jc:"right",sp:360})+P(R("(………………………………………………)          "),{jc:"right"})).join("");
+ if(k==="r")return P(R(v),{jc:"right"});
+ if(k==="x")return P(R("หมายเหตุ: "+v,{i:1,sz:28,c:"6D4A55"}),{sp:200});
+ if(k==="g"){const c=["ชื่อสินค้า ……………………………","ราคา ……………… บาท","กลุ่ม ……………………………"],rows=[];for(let i=0;i<v/2;i++)rows.push([c,c]);return TBL(null,rows,2600,{dash:1,sz:36,jc:"center"})}
+ return""}).join("")}
+const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"',XH='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+function docx(title,blocks){
+ const head=P(R("พุ่งเป้า OTOP ONE Stop Service",{b:1,sz:26,c:"9C1040"}),{sp:0,af:0})+P(R(title,{b:1,sz:44}),{sp:60,af:0})+P(R(`แบบช่วยเตรียม ไม่ใช่แบบฟอร์มทางการ · เวอร์ชัน ${VER} · ${VDATE}`,{sz:26,c:"6D4A55"}),{sp:0,af:160});
+ const enc=new TextEncoder();
+ return zip([
+  ["[Content_Types].xml",XH+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>'],
+  ["_rels/.rels",XH+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+  ["word/_rels/document.xml.rels",XH+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/></Relationships>'],
+  ["word/styles.xml",XH+`<w:styles ${NS}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="TH Sarabun New" w:hAnsi="TH Sarabun New" w:eastAsia="TH Sarabun New" w:cs="TH Sarabun New"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:lang w:val="th-TH" w:bidi="th-TH"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`],
+  ["word/footer1.xml",XH+`<w:ftr ${NS}>${P(R(`พุ่งเป้า OTOP ONE Stop Service · เวอร์ชัน ${VER} · ${title} · หน้า `,{sz:24,c:"6D4A55"})+'<w:fldSimple w:instr="PAGE"><w:r><w:rPr><w:sz w:val="24"/><w:szCs w:val="24"/><w:color w:val="6D4A55"/></w:rPr><w:t>1</w:t></w:r></w:fldSimple>',{jc:"center"})}</w:ftr>`],
+  ["word/document.xml",XH+`<w:document ${NS}><w:body>${head}${body(blocks)}<w:sectPr><w:footerReference w:type="default" r:id="rId2"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1701" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`]
+ ].map(([n,d])=>[n,enc.encode(d)]))}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=-1;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^-1)>>>0};
+function zip(files){
+ const enc=new TextEncoder(),out=[],cen=[],d=new Date(),dt=(d.getFullYear()-1980)<<9|(d.getMonth()+1)<<5|d.getDate(),tm=d.getHours()<<11|d.getMinutes()<<5|d.getSeconds()>>1;let off=0;
+ for(const [name,data] of files){const nm=enc.encode(name),c=crc32(data),L=new DataView(new ArrayBuffer(30)),C=new DataView(new ArrayBuffer(46));
+  [[0,0x04034b50,4],[4,20],[6,0x800],[10,tm],[12,dt],[14,c,4],[18,data.length,4],[22,data.length,4],[26,nm.length]].forEach(([o,v,z])=>z?L.setUint32(o,v,true):L.setUint16(o,v,true));
+  [[0,0x02014b50,4],[4,20],[6,20],[8,0x800],[12,tm],[14,dt],[16,c,4],[20,data.length,4],[24,data.length,4],[28,nm.length],[42,off,4]].forEach(([o,v,z])=>z?C.setUint32(o,v,true):C.setUint16(o,v,true));
+  out.push(new Uint8Array(L.buffer),nm,data);cen.push(new Uint8Array(C.buffer),nm);off+=30+nm.length+data.length}
+ const cs=cen.reduce((a,b)=>a+b.length,0),E=new DataView(new ArrayBuffer(22));E.setUint32(0,0x06054b50,true);E.setUint16(8,files.length,true);E.setUint16(10,files.length,true);E.setUint32(12,cs,true);E.setUint32(16,off,true);
+ const all=[...out,...cen,new Uint8Array(E.buffer)],r=new Uint8Array(all.reduce((a,b)=>a+b.length,0));let p=0;for(const a of all){r.set(a,p);p+=a.length}return r}
+const fn=t=>t.replace(/[()\/–—,“”:.]/g," ").trim().replace(/\s+/g,"_");
+const dname=k=>`${fn(D[k].t)}_v${VER}.docx`;
+const thaiDate=()=>{const n=new Date();return`${n.getDate()} ${TM[n.getMonth()]} ${n.getFullYear()+543}`};
 
+/* รายการเอกสาร */
+const CL={};
+for(const ul of $$(".chk")){const k=ul.dataset.k;CL[k]=[];
+ for(const li of ul.children){const id=k+"-"+li.dataset.c,dk=DMAP[k]?.[li.dataset.c];CL[k].push({id,txt:li.textContent,dk});
+  li.innerHTML=`<label><input type="checkbox" id="c-${id}" ${S.chk[id]?"checked":""}><span>${li.innerHTML}${dk?`<br><small>แบบช่วยเตรียม: ${esc(D[dk].t)}</small>`:""}</span></label>`+(dk?`<button type="button" class="dlb" data-doc="${dk}" aria-label="ดาวน์โหลด ${esc(D[dk].t)}">${DI}.docx</button>`:"")}
+ const bar=document.createElement("div");bar.className="cbar";bar.innerHTML=`<p class="cnt"></p><button type="button" class="ghost zipb" data-zip="${k}">${DI}ดาวน์โหลดทั้งชุด (.zip)</button>`;ul.before(bar);
+ const up=()=>{const b=[...ul.querySelectorAll("input")];bar.firstChild.textContent=`เตรียมแล้ว ${b.filter(x=>x.checked).length} จาก ${b.length}`};up();
+ ul.addEventListener("change",e=>{if(e.target.type!=="checkbox")return;S.chk[e.target.id.slice(2)]=e.target.checked;save();up()})}
+
+/* ชุดเอกสาร */
+function setFiles(k,dir=""){
+ const L=CL[k],uniq=[...new Set(L.map(x=>x.dk).filter(Boolean))],nm=name(k).replace(/\s*\(.*\)/,"");
+ const check=docx("เช็กลิสต์เอกสาร "+nm,[["p",`สถานะ ณ วันที่ ${thaiDate()} ติ๊กเพิ่มด้วยปากกาเมื่อเตรียมครบ`],["T",["ลำดับ","รายการ","เตรียมแล้ว","แบบช่วยเตรียม"],L.map((x,i)=>[String(i+1),x.txt,S.chk[x.id]?"☑ แล้ว":"☐ ยัง",x.dk?D[x.dk].t:"-"])],["x","แบบช่วยเตรียมทุกฉบับอยู่ในไฟล์ .zip เดียวกันนี้"]]);
+ return[[`${dir}00_เช็กลิสต์_${fn(nm)}_v${VER}.docx`,check],...uniq.map((d,i)=>[`${dir}${String(i+1).padStart(2,"0")}_${dname(d)}`,docx(D[d].t,D[d].b)])]}
+function allFiles(){
+ const out=[],idx=[];
+ for(const f of F)if(CL[f[0]]){const fs=setFiles(f[0],f[2]+"/");out.push(...fs);fs.forEach(x=>idx.push([f[2],x[0].slice(f[2].length+1)]))}
+ out.unshift([`00_สารบัญเอกสาร_v${VER}.docx`,docx("สารบัญเอกสารทั้งหมด",[["p",`ดาวน์โหลดเมื่อ ${thaiDate()} แตกไฟล์แล้วนำแต่ละโฟลเดอร์ขึ้น Google Drive ตามชื่อเดิม`],["T",["โฟลเดอร์","ไฟล์"],idx]])]);
+ return out}
+
+/* ดาวน์โหลด */
+const toast=(t,ms=3200)=>{const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(toast.h);if(ms)toast.h=setTimeout(()=>e.hidden=true,ms)};
+let DLN;const dlP=window.claude?.use?Promise.resolve().then(()=>window.claude.use("downloads")).catch(()=>null):Promise.resolve(null);dlP.then(x=>DLN=x);
+async function saveFile(filename,bytes){
+ if(DLN===undefined&&window.claude?.use)await Promise.race([dlP,new Promise(r=>setTimeout(r,5000))]);
+ if(DLN){try{await DLN.save({filename,data:new Blob([bytes])});return toast("ดาวน์โหลดแล้ว: "+filename)}
+  catch(e){const c=e?.code;return toast(c==="declined"?"ยกเลิกการดาวน์โหลดแล้ว":c==="rate_limited"?"มีหน้าต่างดาวน์โหลดเปิดอยู่ ลองอีกครั้งสักครู่":c==="host_unavailable"?"แอปนี้บันทึกไฟล์ไม่ได้ ลองเปิดในเบราว์เซอร์บนคอมพิวเตอร์":"ดาวน์โหลดไม่สำเร็จ ลองอีกครั้ง",5000)}}
+ if(window.claude?.use&&DLN===null)return toast("หน้านี้ดาวน์โหลดไม่ได้ ลองเปิดแอปจากลิงก์ใน claude.ai หรือเปิดไฟล์ HTML ในเบราว์เซอร์",6000);
+ const u=URL.createObjectURL(new Blob([bytes],{type:filename.endsWith(".zip")?"application/zip":"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})),a=document.createElement("a");
+ a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast("ดาวน์โหลดแล้ว: "+filename)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-doc],[data-zip],[data-all]");if(!b)return;
+ toast("กำลังเตรียมไฟล์…",0);
+ if(b.dataset.doc){const k=b.dataset.doc;saveFile(dname(k),docx(D[k].t,D[k].b))}
+ else if(b.dataset.zip){const k=b.dataset.zip,f=F.find(x=>x[0]===k);saveFile(`${f[2]}_ชุดเอกสาร_v${VER}.zip`,zip(setFiles(k)))}
+ else saveFile(`พุ่งเป้า_OTOP_เอกสารทั้งหมด_v${VER}.zip`,zip(allFiles()))});
+const used=k=>[...new Set(Object.entries(DMAP).filter(([,m])=>Object.values(m).includes(k)).map(([p])=>name(p).replace(/\s*\(.*\)/,"")))].join(" · ");
+$("#docs").innerHTML=Object.keys(D).map(k=>`<li><span>${esc(D[k].t)}<small>ใช้ใน: ${esc(used(k))}</small></span><button type="button" class="dlb" data-doc="${k}" aria-label="ดาวน์โหลด ${esc(D[k].t)}">${DI}.docx</button></li>`).join("");
 /* คู่มือและแถบไดรฟ์ */
 function bottom(){
  const wide=all||["home","advice","drive"].includes(cur);
@@ -568,7 +700,7 @@ function calc(){const p=+$("#cP").value||0,c=+$("#cC").value||0,r=+$("#cR").valu
 
 /* เตรียมไดรฟ์ */
 const say=t=>$("#msg").textContent=t;
-function folds(){$("#folds").innerHTML=F.map(f=>`<div class="fold"><div><h3>${FI}${esc(f[2])}</h3><p class="sm">ควรมี: ${esc(f[3])}</p></div><div class="in"><input id="u-${f[0]}" type="url" aria-label="ลิงก์โฟลเดอร์ ${esc(f[2])}" placeholder="วางลิงก์แชร์จากไดรฟ์" value="${esc(link(f[0]))}"><button type="button" data-s="${f[0]}">บันทึก</button></div></div>`).join("")}
+function folds(){$("#folds").innerHTML=F.map(f=>`<div class="fold"><div><h3>${FI}${esc(f[2])}</h3><p class="sm">ควรมี: ${esc(f[3])}</p></div><div class="in"><input id="u-${f[0]}" type="url" aria-label="ลิงก์โฟลเดอร์ ${esc(f[2])}" placeholder="วางลิงก์แชร์จากไดรฟ์" value="${esc(link(f[0]))}"><button type="button" data-s="${f[0]}">บันทึก</button>${CL[f[0]]?`<button type="button" class="ghost zipb" data-zip="${f[0]}">${DI}ชุดเอกสาร</button>`:""}</div></div>`).join("")}
 $("#folds").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;const id=b.dataset.s,v=$("#u-"+id).value.trim();
  if(v&&!okUrl(v)){b.textContent="ต้องขึ้นต้น https://";setTimeout(()=>b.textContent="บันทึก",2200);return}
  if(v)S.links[id]=v;else delete S.links[id];const k=save();b.textContent=k?"บันทึกแล้ว":"ใช้ได้ชั่วคราว";setTimeout(()=>b.textContent="บันทึก",1800);bottom()};
